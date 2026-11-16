@@ -80,5 +80,80 @@
   },
   "errorGeneric": {
     "message": "PixelSave: the image could not be saved."
+  },
+  "welcomeTitle": {
+    "message": "PixelSave is ready"
+  },
+  "welcomeStep1": {
+    "message": "Right-click any image on a website."
+  },
+  "welcomeStep2": {
+    "message": "Choose \"Save image as\", then PNG, JPG, WebP or AVIF."
+  },
+  "welcomeStep3": {
+    "message": "The first time you save from a site, your browser asks you to allow PixelSave on that site. PixelSave never asks for access to all websites and only reads the image you picked."
+  },
+  "welcomePrivacy": {
+    "message": "Images are converted on your device. Nothing is uploaded, nothing is tracked."
+  },
+  "openSettings": {
+    "message": "Open settings"
+  },
+  "savedCount": {
+    "message": "Images saved with PixelSave: $COUNT$",
+    "description": "Counted on this device only.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "reviewPrompt": {
+    "message": "Is PixelSave working for you?"
+  },
+  "reviewLink": {
+    "message": "Leave a review"
+  },
+  "dismiss": {
+    "message": "Dismiss"
+  },
+  "supportTitle": {
+    "message": "Support PixelSave"
+  },
+  "supportText": {
+    "message": "PixelSave is free and open source, with no ads and no tracking. If it saves you time, you can support its development."
+  },
+  "buyCoffee": {
+    "message": "Buy me a coffee"
+  },
+  "supportLink": {
+    "message": "Sponsor on GitHub"
+  },
+  "moreFromDeveloper": {
+    "message": "More from the developer"
+  },
+  "aiExporter": {
+    "message": "AI Exporter",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "plainSight": {
+    "message": "PlainSight",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "version": {
+    "message": "Version $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "sourceCode": {
+    "message": "Source code"
+  },
+  "reportProblem": {
+    "message": "Report a problem"
   }
 }

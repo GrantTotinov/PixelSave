@@ -1,0 +1,14 @@
+name: Feature request
+description: Suggest an improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        PixelSave has a single purpose: saving images in the format you want, on your device. Requests outside that scope will likely be declined to keep the extension simple.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like PixelSave to do?
+    validations:
+      required: true

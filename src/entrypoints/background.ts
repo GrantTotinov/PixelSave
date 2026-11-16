@@ -5,9 +5,10 @@ import { t } from '../lib/i18n';
 import type { ConvertReply, Message } from '../lib/messages';
 import { loadSettings, type EncodeOptions } from '../lib/settings';
 import { requestSite } from '../lib/site';
+import { loadStats } from '../lib/stats';
 
 export default defineBackground(() => {
-  browser.runtime.onInstalled.addListener(async () => {
+  browser.runtime.onInstalled.addListener(async ({ reason }) => {
     await browser.contextMenus.removeAll(); // an update keeps the old items in some browsers
     browser.contextMenus.create({ id: 'save', title: t('menuSaveAs'), contexts: ['image'] });
     for (const format of Object.keys(FORMATS) as Format[]) {
@@ -18,11 +19,16 @@ export default defineBackground(() => {
         contexts: ['image'],
       });
     }
+    if (reason === 'install') {
+      await browser.storage.local.set({ installedAt: Date.now() });
+      await browser.tabs.create({ url: browser.runtime.getURL('/welcome.html') });
+    }
   });
 
-  // Errors show as a red "!" on the toolbar button, with the reason in its tooltip.
-  // No notifications: that would be one more permission.
+  // Errors show as a red "!" on the toolbar button, with the reason in its tooltip and at the
+  // top of the settings page it opens. No notifications: that would be one more permission.
   const showError = async (key: ErrorKey) => {
+    await browser.storage.session.set({ lastError: key });
     await browser.action.setBadgeBackgroundColor({ color: '#d93025' });
     await browser.action.setBadgeText({ text: '!' });
     await browser.action.setTitle({ title: t(key) });
@@ -32,9 +38,16 @@ export default defineBackground(() => {
     await browser.action.setBadgeBackgroundColor({ color: '#5b6570' });
     await browser.action.setBadgeText({ text: '…' });
   };
-  const clearError = async () => {
+  const clearBadge = async () => {
     await browser.action.setBadgeText({ text: '' });
     await browser.action.setTitle({ title: t('extName') });
+  };
+  const saved = async () => {
+    await clearBadge();
+    await browser.storage.session.remove('lastError');
+    // ponytail: read-modify-write, two saves finishing in the same instant can count once.
+    const { savedCount } = await loadStats();
+    await browser.storage.local.set({ savedCount: savedCount + 1 });
   };
 
   let offscreen: Promise<void> | undefined;
@@ -79,7 +92,7 @@ export default defineBackground(() => {
         filename: fileName(src, format),
         saveAs: askWhereToSave,
       });
-      await clearError();
+      await saved();
     } catch (err) {
       // Firefox rejects when the user closes the Save As dialog. That is not an error.
       if (String(err).includes('canceled by the user')) return;
@@ -113,7 +126,7 @@ export default defineBackground(() => {
   });
 
   browser.action.onClicked.addListener(() => {
-    void clearError();
+    void clearBadge(); // the settings page still shows the last error
     void browser.runtime.openOptionsPage();
   });
 

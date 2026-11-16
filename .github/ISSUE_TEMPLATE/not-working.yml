@@ -1,0 +1,32 @@
+name: An image does not save
+description: Saving fails, or the saved file looks wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not paste links to images or pages you consider private.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you try to save, in which format, and what went wrong? The text on the red "!" of the toolbar button helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PixelSave version
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+  - type: input
+    id: language
+    attributes:
+      label: Browser UI language
+  - type: input
+    id: site
+    attributes:
+      label: Website (optional)
+      description: Only if you are fine sharing it. It helps reproduce the problem.

@@ -9,6 +9,13 @@
   <body>
     <main class="stack">
       <h1 data-i18n="optionsTitle"></h1>
+      <p id="last-error" class="notice error" role="alert" hidden></p>
+      <p id="review" class="notice" hidden>
+        <span data-i18n="reviewPrompt"></span>
+        <a id="review-link" target="_blank" rel="noopener" data-i18n="reviewLink"></a>
+        ·
+        <button type="button" class="link-button" id="review-dismiss" data-i18n="dismiss"></button>
+      </p>
       <label class="stack-tight">
         <span class="row">
           <strong data-i18n="quality"></strong>
@@ -49,6 +56,33 @@
         </span>
       </label>
       <p class="notice muted" data-i18n="sitesHint"></p>
+      <p class="muted" id="saved-count"></p>
+      <section class="support">
+        <h2 data-i18n="supportTitle"></h2>
+        <p class="muted" data-i18n="supportText"></p>
+        <div class="support-row">
+          <a class="support-button" id="coffee" target="_blank" rel="noopener">
+            <span aria-hidden="true">☕</span> <span data-i18n="buyCoffee"></span>
+          </a>
+          <a
+            class="support-button"
+            id="sponsor"
+            target="_blank"
+            rel="noopener"
+            data-i18n="supportLink"
+          ></a>
+        </div>
+      </section>
+      <p class="muted">
+        <span data-i18n="moreFromDeveloper"></span>:
+        <a id="ai-exporter" target="_blank" rel="noopener" data-i18n="aiExporter"></a>,
+        <a id="plainsight" target="_blank" rel="noopener" data-i18n="plainSight"></a>
+      </p>
+      <p class="muted">
+        <span id="version"></span> ·
+        <a id="source" target="_blank" rel="noopener" data-i18n="sourceCode"></a> ·
+        <a id="report" target="_blank" rel="noopener" data-i18n="reportProblem"></a>
+      </p>
     </main>
     <script type="module" src="./main.ts"></script>
   </body>

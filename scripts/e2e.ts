@@ -242,8 +242,54 @@ try {
   await check('A page that is not an image shows an error', () =>
     expectError(url('/notes.txt'), 'png', 'errorDecode'),
   );
-  await check('The next good save clears the error badge', async () => {
+  const extPage = (name: string) => `chrome-extension://${new URL(sw.url()).host}/${name}.html`;
+  const shots = process.argv.includes('--screenshots') ? '.output/screenshots' : undefined;
+  const screenshot = async (name: string) => {
+    if (!shots) return;
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.screenshot({ path: `${shots}/${name}-${scheme}.png`, fullPage: true });
+    }
+  };
+
+  await check('Settings page shows why the last save failed', async () => {
+    await page.goto(extPage('options'));
+    const box = page.locator('#last-error');
+    assert.equal(await box.textContent(), messages.errorDecode.message);
+    assert.ok(await box.isVisible());
+    await screenshot('options-error');
+  });
+
+  await check('The next good save clears the error badge and the message', async () => {
     await expectFile(url('/photo.png'), 'png', isPng);
+    await page.reload();
+    assert.equal(await page.locator('#last-error').isVisible(), false);
+  });
+
+  await check('Settings page: counter, links and saving a field', async () => {
+    await page.goto(extPage('options'));
+    assert.match((await page.locator('#saved-count').textContent()) ?? '', /: \d+$/);
+    const report = new URL((await page.locator('#report').getAttribute('href')) ?? '');
+    assert.deepEqual(
+      [...report.searchParams.keys()],
+      ['template', 'version', 'browser', 'language'],
+    );
+    await page.locator('#max-kb').fill('250');
+    await page.locator('#max-kb').blur();
+    await page.waitForTimeout(200);
+    const { settings } = (await sw.evaluate(() => chrome.storage.sync.get('settings'))) as {
+      settings: { maxKB: number };
+    };
+    assert.equal(settings.maxKB, 250);
+    await screenshot('options');
+    await setSettings({});
+  });
+
+  await check('Welcome page opened on install', async () => {
+    assert.ok(ctx.pages().some((p) => p.url() === extPage('welcome')));
+    await page.goto(extPage('welcome'));
+    assert.ok(await page.locator('h1').textContent());
+    await screenshot('welcome');
   });
 } finally {
   await ctx.close();
