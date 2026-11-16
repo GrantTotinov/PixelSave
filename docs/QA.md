@@ -20,5 +20,7 @@ Load the production build (`pnpm build`), not the e2e build.
 | Image behind a login (cookies)                                                                            |        |      |         |
 | Save As dialog left open for a minute, then saved: file is complete                                       |        |      |         |
 | Menu still there after browser restart and after an extension update                                      |        |      |         |
-| Clicking the toolbar button opens settings and clears the "!"                                             |        |      |         |
+| Clicking the toolbar button opens settings, clears the "!" and settings shows the reason                  |        |      |         |
+| Welcome page opens on first install only (not on update)                                                  |        |      |         |
+| Settings: "Report a problem" opens a GitHub form with version, browser and language only                  |        |      |         |
 | Dark mode settings page                                                                                   |        |      |         |
