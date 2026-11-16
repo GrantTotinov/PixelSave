@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PixelSave</title>
+    <meta name="manifest.open_in_tab" content="true" />
+  </head>
+  <body>
+    <main class="stack">
+      <h1 data-i18n="optionsTitle"></h1>
+      <label class="stack-tight">
+        <span class="row">
+          <strong data-i18n="quality"></strong>
+          <output id="quality-value"></output>
+        </span>
+        <input type="range" id="quality" min="1" max="100" />
+        <span class="muted" data-i18n="qualityHint"></span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" id="ask" />
+        <span>
+          <strong data-i18n="askWhereToSave"></strong>
+          <span class="muted" data-i18n="askWhereToSaveHint"></span>
+        </span>
+      </label>
+      <p class="notice muted" data-i18n="sitesHint"></p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

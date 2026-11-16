@@ -1,0 +1,65 @@
+{
+  "extName": {
+    "message": "PixelSave: Save Image As PNG, JPG or WebP",
+    "description": "Store and toolbar name. Max 75 characters. Keep \"PixelSave\"."
+  },
+  "extDescription": {
+    "message": "Right-click any image and save it as PNG, JPG or WebP. Converted on your device. Free, open source, no tracking.",
+    "description": "Max 132 characters."
+  },
+  "menuSaveAs": {
+    "message": "Save image as",
+    "description": "Right-click menu on images. The formats (PNG, JPG, WebP) appear in a submenu."
+  },
+  "optionsTitle": {
+    "message": "PixelSave settings"
+  },
+  "quality": {
+    "message": "Quality for JPG and WebP"
+  },
+  "qualityHint": {
+    "message": "Lower makes smaller files. PNG is always lossless."
+  },
+  "askWhereToSave": {
+    "message": "Ask where to save each image"
+  },
+  "askWhereToSaveHint": {
+    "message": "Off: images go straight to your downloads folder."
+  },
+  "sitesHint": {
+    "message": "PixelSave asks for access to a site the first time you save an image from it, and only reads the image you picked. You can see and remove sites in your browser's extension settings."
+  },
+  "allowTitle": {
+    "message": "Allow PixelSave to read this image?"
+  },
+  "allowText": {
+    "message": "To convert the image, PixelSave needs access to $HOST$. Your browser will ask you to confirm.",
+    "placeholders": {
+      "host": { "content": "$1", "example": "images.example.com" }
+    }
+  },
+  "allowPrivacy": {
+    "message": "The image is converted on your device. Nothing is uploaded."
+  },
+  "allowButton": {
+    "message": "Allow and save"
+  },
+  "allowCancel": {
+    "message": "Cancel"
+  },
+  "errorPermission": {
+    "message": "PixelSave: not saved. It needs access to the image's site to read the image."
+  },
+  "errorFetch": {
+    "message": "PixelSave: could not load the image from its site."
+  },
+  "errorDecode": {
+    "message": "PixelSave: this image format cannot be read."
+  },
+  "errorEncode": {
+    "message": "PixelSave: your browser cannot save this image in that format."
+  },
+  "errorGeneric": {
+    "message": "PixelSave: the image could not be saved."
+  }
+}
