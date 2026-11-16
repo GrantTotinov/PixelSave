@@ -80,9 +80,15 @@ const check = async (name: string, fn: () => Promise<void>) => {
 
 try {
   const sw = ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent('serviceworker'));
-  await sw.evaluate(() =>
-    chrome.storage.sync.set({ settings: { schemaVersion: 1, quality: 92, askWhereToSave: false } }),
-  );
+  const setSettings = (patch: Record<string, unknown>) =>
+    sw.evaluate((s) => chrome.storage.sync.set({ settings: { schemaVersion: 1, ...s } }), {
+      quality: 92,
+      maxKB: 0,
+      maxSide: 0,
+      askWhereToSave: false,
+      ...patch,
+    });
+  await setSettings({});
   const page = await ctx.newPage();
   const messages = JSON.parse(readFileSync('public/_locales/en/messages.json', 'utf8'));
 
@@ -137,6 +143,7 @@ try {
   const isWebp = (b: Buffer) =>
     b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP';
   const isPng = (b: Buffer) => b.subarray(0, 8).equals(PNG.subarray(0, 8));
+  const isAvif = (b: Buffer) => b.toString('latin1', 4, 12) === 'ftypavif';
   const red = (px: number[]) => px[0]! > 200 && px[1]! < 60 && px[2]! < 60 && px[3] === 255;
 
   await check('PNG to JPG: transparent pixels turn white, not black', async () => {
@@ -166,6 +173,39 @@ try {
         [255, 0, 0, 255],
       ],
     );
+  });
+
+  await check('PNG to AVIF (Rust encoder) keeps transparency', async () => {
+    const item = await expectFile(url('/photo.png'), 'avif', isAvif);
+    const { w, a, b } = await pixels(item.filename, 'image/avif');
+    assert.equal(w, 8);
+    assert.ok(a[3]! < 10, `alpha became ${a[3]}`);
+    assert.ok(red(b), `red pixel became ${b}`);
+  });
+
+  await check('Maximum file size: quality goes down until it fits', async () => {
+    await setSettings({ maxKB: 400 });
+    try {
+      for (const format of ['jpg', 'webp'] as const) {
+        const item = await expectFile(url('/big.png'), format, format === 'jpg' ? isJpg : isWebp);
+        assert.ok(item.fileSize <= 400 * 1024, `${format}: ${item.fileSize} bytes`);
+        assert.ok(item.fileSize > 100 * 1024, `${format}: needlessly small, ${item.fileSize}`);
+      }
+    } finally {
+      await setSettings({});
+    }
+  });
+
+  await check('Maximum width or height scales down, never up', async () => {
+    await setSettings({ maxSide: 4 });
+    try {
+      const item = await expectFile(url('/photo.png'), 'png', isPng);
+      assert.deepEqual(Object.values(await pixels(item.filename, 'image/png')).slice(0, 2), [4, 4]);
+      const svg = await expectFile(url('/logo.svg'), 'png', isPng);
+      assert.deepEqual(Object.values(await pixels(svg.filename, 'image/png')).slice(0, 2), [4, 2]);
+    } finally {
+      await setSettings({});
+    }
   });
 
   await check('SVG to PNG', async () => {

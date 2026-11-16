@@ -118,3 +118,12 @@ main {
 input[type='range'] {
   accent-color: var(--accent);
 }
+input[type='number'] {
+  font: inherit;
+  max-width: 200px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+}

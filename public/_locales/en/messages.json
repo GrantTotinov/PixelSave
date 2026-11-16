@@ -1,24 +1,40 @@
 {
   "extName": {
-    "message": "PixelSave: Save Image As PNG, JPG or WebP",
+    "message": "PixelSave: Save Image As PNG, JPG, WebP or AVIF",
     "description": "Store and toolbar name. Max 75 characters. Keep \"PixelSave\"."
   },
   "extDescription": {
-    "message": "Right-click any image and save it as PNG, JPG or WebP. Converted on your device. Free, open source, no tracking.",
+    "message": "Right-click any image and save it as PNG, JPG, WebP or AVIF. Converted on your device. Free, open source, no tracking.",
     "description": "Max 132 characters."
   },
   "menuSaveAs": {
     "message": "Save image as",
-    "description": "Right-click menu on images. The formats (PNG, JPG, WebP) appear in a submenu."
+    "description": "Right-click menu on images. The formats (PNG, JPG, WebP, AVIF) appear in a submenu."
   },
   "optionsTitle": {
     "message": "PixelSave settings"
   },
   "quality": {
-    "message": "Quality for JPG and WebP"
+    "message": "Quality for JPG, WebP and AVIF"
   },
   "qualityHint": {
     "message": "Lower makes smaller files. PNG is always lossless."
+  },
+  "maxKB": {
+    "message": "Maximum file size (KB)"
+  },
+  "maxKBHint": {
+    "message": "For JPG, WebP and AVIF, quality goes down until the file fits. If it cannot fit, PixelSave saves the smallest version."
+  },
+  "maxSide": {
+    "message": "Maximum width or height (pixels)"
+  },
+  "maxSideHint": {
+    "message": "Larger images are scaled down. Smaller ones keep their size."
+  },
+  "noLimit": {
+    "message": "No limit",
+    "description": "Placeholder of an empty size field."
   },
   "askWhereToSave": {
     "message": "Ask where to save each image"
@@ -35,7 +51,10 @@
   "allowText": {
     "message": "To convert the image, PixelSave needs access to $HOST$. Your browser will ask you to confirm.",
     "placeholders": {
-      "host": { "content": "$1", "example": "images.example.com" }
+      "host": {
+        "content": "$1",
+        "example": "images.example.com"
+      }
     }
   },
   "allowPrivacy": {

@@ -7,4 +7,7 @@ export function localize(root: ParentNode = document): void {
   for (const el of root.querySelectorAll<HTMLElement>('[data-i18n]')) {
     el.textContent = t(el.dataset.i18n as MessageKey);
   }
+  for (const el of root.querySelectorAll<HTMLInputElement>('[data-placeholder]')) {
+    el.placeholder = t(el.dataset.placeholder as MessageKey);
+  }
 }

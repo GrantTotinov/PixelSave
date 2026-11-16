@@ -5,7 +5,7 @@ import type { ConvertReply, Message } from '../../lib/messages';
 
 browser.runtime.onMessage.addListener((msg: Message, _sender, sendResponse) => {
   if (msg.type !== 'convert') return; // 'save' is for the background
-  convertImage(msg.src, msg.format, msg.quality).then(
+  convertImage(msg.src, msg.format, msg.options).then(
     (blob) => sendResponse({ url: objectUrl(blob) } satisfies ConvertReply),
     (err: unknown) => {
       console.error(err);

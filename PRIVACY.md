@@ -10,7 +10,7 @@ When you pick "Save image as" on an image, PixelSave loads that one image from t
 
 ## What PixelSave stores
 
-Your settings (quality and whether to show the Save As dialog), in your browser's extension storage. If you use your browser's sync feature, your browser syncs them like any other extension setting.
+Your settings (quality, size limits and whether to show the Save As dialog), in your browser's extension storage. If you use your browser's sync feature, your browser syncs them like any other extension setting.
 
 ## What PixelSave does not do
 

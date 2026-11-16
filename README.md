@@ -1,6 +1,6 @@
 # PixelSave
 
-Right-click any image and save it as PNG, JPG or WebP. The image is converted on your device: nothing is uploaded, nothing is tracked.
+Right-click any image and save it as PNG, JPG, WebP or AVIF. The image is converted on your device: nothing is uploaded, nothing is tracked.
 
 A transparent, open source replacement for "Save image as Type", which was removed from the Chrome Web Store in 2026.
 
@@ -19,17 +19,21 @@ Then open `chrome://extensions`, turn on Developer mode and load `.output/chrome
 
 ## How it works
 
-1. Right-click an image and pick **Save image as > PNG, JPG or WebP**.
+1. Right-click an image and pick **Save image as > PNG, JPG, WebP or AVIF**.
 2. The first time you save from a site, your browser asks you to allow PixelSave on that one site. PixelSave never asks for access to all websites.
 3. PixelSave loads the image, converts it in your browser and hands it to your downloads.
 
+In the settings you can choose the quality, a maximum file size (quality goes down until the file fits) and a maximum width or height.
+
 Converting also removes metadata such as EXIF and GPS location. Transparent areas become white in JPG.
+
+Browsers cannot create AVIF files on their own, so PixelSave includes an AVIF encoder written in Rust ([rav1e](https://github.com/xiph/rav1e) via [ravif](https://github.com/kornelski/cavif-rs)) and compiled to WebAssembly. Its source is in [wasm/](wasm/).
 
 ## Privacy
 
 - No analytics, no tracking, no remote code.
 - The only network request is loading the image you picked, from the site it came from.
-- Settings (quality, Save As dialog) stay in your browser's extension storage.
+- Settings (quality, size limits, Save As dialog) stay in your browser's extension storage.
 
 See [PRIVACY.md](PRIVACY.md).
 
@@ -46,7 +50,7 @@ See [PRIVACY.md](PRIVACY.md).
 - Animated GIF and WebP: only the first frame is saved.
 - Images created by the page itself (`blob:` URLs) cannot be read yet.
 - Sites that block images without their own page as the referrer may refuse the download.
-- AVIF output is planned (Rust/WebAssembly encoder): browsers cannot encode AVIF on their own.
+- AVIF takes a moment: about 1-2 seconds for a typical web image, longer for large photos. A "…" on the toolbar button shows that PixelSave is working.
 - Chrome on Android and Firefox for Android do not support this kind of extension menu.
 
 ## Development
@@ -56,6 +60,7 @@ pnpm dev          # Chrome with live reload
 pnpm test         # unit tests
 pnpm e2e          # real saves in Playwright Chromium against a local server
 pnpm build        # Chrome, Edge and Firefox
+pnpm wasm         # rebuild src/assets/avif.wasm from wasm/ (needs Rust + wasm32-unknown-unknown)
 ```
 
 ## License

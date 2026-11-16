@@ -28,8 +28,8 @@ describe('sitePattern', () => {
 
 describe('isFormat', () => {
   it('accepts menu ids for formats only', () => {
-    expect(['png', 'jpg', 'webp'].every(isFormat)).toBe(true);
-    for (const id of ['save', 'toString', 'constructor', 'avif', 'PNG', 1, undefined]) {
+    expect(['png', 'jpg', 'webp', 'avif'].every(isFormat)).toBe(true);
+    for (const id of ['save', 'toString', 'constructor', 'gif', 'PNG', 1, undefined]) {
       expect(isFormat(id)).toBe(false);
     }
   });

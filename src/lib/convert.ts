@@ -1,4 +1,7 @@
+import { encodeAvif } from './avif';
+import { fitSize } from './fit';
 import { FORMATS, type Format } from './formats';
+import type { EncodeOptions } from './settings';
 
 export type ErrorKey =
   'errorPermission' | 'errorFetch' | 'errorDecode' | 'errorEncode' | 'errorGeneric';
@@ -41,39 +44,65 @@ async function decodeWithImg(blob: Blob): Promise<HTMLImageElement> {
   }
 }
 
+/** Scale factor so the longest side is at most maxSide (never enlarges). */
+export const scaleFor = (width: number, height: number, maxSide: number): number =>
+  maxSide > 0 ? Math.min(1, maxSide / Math.max(width, height)) : 1;
+
 /**
  * Downloads `src` and encodes it again as `format`. Runs in a page with a DOM: the offscreen
  * document in Chrome and Edge, the background page in Firefox. Re-encoding drops all metadata
  * (EXIF, GPS); createImageBitmap applies the EXIF orientation first.
  */
-export async function convertImage(src: string, format: Format, quality: number): Promise<Blob> {
+export async function convertImage(
+  src: string,
+  format: Format,
+  { quality, maxKB, maxSide }: EncodeOptions,
+): Promise<Blob> {
   const blob = await download(src);
   const image = await createImageBitmap(blob).catch(() => decodeWithImg(blob));
-  const [width, height] =
+  const [w, h] =
     image instanceof ImageBitmap
       ? [image.width, image.height]
       : [image.naturalWidth, image.naturalHeight];
-  const type = FORMATS[format];
-  let out: Blob;
+  const scale = scaleFor(w, h, maxSide);
+  const width = Math.max(1, Math.round(w * scale));
+  const height = Math.max(1, Math.round(h * scale));
+  let canvas: OffscreenCanvas;
+  let ctx: OffscreenCanvasRenderingContext2D;
   try {
-    const canvas = new OffscreenCanvas(width, height);
-    const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('no 2d context');
+    canvas = new OffscreenCanvas(width, height);
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('no 2d context');
+    ctx = context;
     if (format === 'jpg') {
       // JPG has no transparency. Without this, transparent pixels turn black.
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, width, height);
     }
+    ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(image, 0, 0, width, height);
-    out = await canvas.convertToBlob({ type, quality: quality / 100 });
   } catch (err) {
     throw new SaveError('errorEncode', `${width}x${height}: ${String(err)}`);
   } finally {
     if (image instanceof ImageBitmap) image.close();
   }
-  // Browsers quietly return PNG for types they cannot encode (Chrome does this for AVIF).
-  if (out.type !== type) throw new SaveError('errorEncode', `asked for ${type}, got ${out.type}`);
-  return out;
+
+  const type = FORMATS[format];
+  const encode = async (q: number): Promise<Blob> => {
+    let out: Blob;
+    try {
+      out =
+        format === 'avif'
+          ? await encodeAvif(ctx.getImageData(0, 0, width, height), q)
+          : await canvas.convertToBlob({ type, quality: q / 100 });
+    } catch (err) {
+      throw new SaveError('errorEncode', `${type} ${width}x${height}: ${String(err)}`);
+    }
+    // Browsers quietly return PNG for types they cannot encode (Chrome does this for AVIF).
+    if (out.type !== type) throw new SaveError('errorEncode', `asked for ${type}, got ${out.type}`);
+    return out;
+  };
+  return format !== 'png' && maxKB > 0 ? fitSize(encode, quality, maxKB * 1024) : encode(quality);
 }
 
 /** A blob: URL the downloads API can read. Freed after a while so memory does not pile up. */

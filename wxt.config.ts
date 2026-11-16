@@ -21,6 +21,11 @@ export default defineConfig({
     // e2e builds read images from the local test server without a permission prompt.
     ...(mode === 'e2e' && { host_permissions: ['http://127.0.0.1/*'] }),
     action: { default_title: '__MSG_extName__' },
+    // 'wasm-unsafe-eval' lets extension pages compile the bundled AVIF encoder. It allows
+    // WebAssembly only, not eval, and only code shipped inside the extension.
+    content_security_policy: {
+      extension_pages: "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'",
+    },
     ...(browser === 'firefox' && {
       browser_specific_settings: {
         gecko: {

@@ -3,7 +3,7 @@ import { fileName } from '../lib/filename';
 import { FORMATS, isFormat, LABELS, type Format } from '../lib/formats';
 import { t } from '../lib/i18n';
 import type { ConvertReply, Message } from '../lib/messages';
-import { loadSettings } from '../lib/settings';
+import { loadSettings, type EncodeOptions } from '../lib/settings';
 import { requestSite } from '../lib/site';
 
 export default defineBackground(() => {
@@ -27,6 +27,11 @@ export default defineBackground(() => {
     await browser.action.setBadgeText({ text: '!' });
     await browser.action.setTitle({ title: t(key) });
   };
+  // AVIF and size limits can take seconds: show that PixelSave is working.
+  const showBusy = async () => {
+    await browser.action.setBadgeBackgroundColor({ color: '#5b6570' });
+    await browser.action.setBadgeText({ text: '…' });
+  };
   const clearError = async () => {
     await browser.action.setBadgeText({ text: '' });
     await browser.action.setTitle({ title: t('extName') });
@@ -48,14 +53,18 @@ export default defineBackground(() => {
       throw err;
     }));
 
-  const convertToUrl = async (src: string, format: Format, quality: number): Promise<string> => {
-    if (import.meta.env.FIREFOX) return objectUrl(await convertImage(src, format, quality));
+  const convertToUrl = async (
+    src: string,
+    format: Format,
+    options: EncodeOptions,
+  ): Promise<string> => {
+    if (import.meta.env.FIREFOX) return objectUrl(await convertImage(src, format, options));
     await ensureOffscreen();
     const reply: ConvertReply = await browser.runtime.sendMessage({
       type: 'convert',
       src,
       format,
-      quality,
+      options,
     } satisfies Message);
     if ('error' in reply) throw new SaveError(reply.error);
     return reply.url;
@@ -63,9 +72,10 @@ export default defineBackground(() => {
 
   const save = async (src: string, format: Format) => {
     try {
-      const { quality, askWhereToSave } = await loadSettings();
+      const { askWhereToSave, ...options } = await loadSettings();
+      await showBusy();
       await browser.downloads.download({
-        url: await convertToUrl(src, format, quality),
+        url: await convertToUrl(src, format, options),
         filename: fileName(src, format),
         saveAs: askWhereToSave,
       });

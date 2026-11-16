@@ -17,6 +17,30 @@
         <input type="range" id="quality" min="1" max="100" />
         <span class="muted" data-i18n="qualityHint"></span>
       </label>
+      <label class="stack-tight">
+        <strong data-i18n="maxKB"></strong>
+        <input
+          type="number"
+          id="max-kb"
+          min="0"
+          max="1000000"
+          step="10"
+          data-placeholder="noLimit"
+        />
+        <span class="muted" data-i18n="maxKBHint"></span>
+      </label>
+      <label class="stack-tight">
+        <strong data-i18n="maxSide"></strong>
+        <input
+          type="number"
+          id="max-side"
+          min="0"
+          max="100000"
+          step="100"
+          data-placeholder="noLimit"
+        />
+        <span class="muted" data-i18n="maxSideHint"></span>
+      </label>
       <label class="choice">
         <input type="checkbox" id="ask" />
         <span>

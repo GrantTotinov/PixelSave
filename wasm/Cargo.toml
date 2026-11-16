@@ -1,0 +1,21 @@
+[package]
+name = "pixelsave-avif"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "AVIF encoder for the PixelSave browser extension, compiled to WebAssembly."
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# No default features: "asm" needs nasm (not on wasm32), "threading" needs threads (no Workers pool here).
+ravif = { version = "0.13.0", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

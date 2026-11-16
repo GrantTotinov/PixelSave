@@ -1,6 +1,6 @@
 # PixelSave: build brief
 
-Cross-browser extension: right-click any image, "Save image as" > PNG / JPG / WebP (AVIF next). Converted on the device, open source, no tracking. Owner: Grant, solo developer (also ships AI Exporter and PlainSight). Positioning: the transparent replacement for "Save image as Type" (1M+ users, removed from the Chrome Web Store as malware in March 2026). Public product: reliability and trust over feature count.
+Cross-browser extension: right-click any image, "Save image as" > PNG / JPG / WebP / AVIF. Converted on the device, open source, no tracking. Owner: Grant, solo developer (also ships AI Exporter and PlainSight). Positioning: the transparent replacement for "Save image as Type" (1M+ users, removed from the Chrome Web Store as malware in March 2026). Public product: reliability and trust over feature count.
 
 ## Working rules
 
@@ -39,8 +39,8 @@ Cross-browser extension: right-click any image, "Save image as" > PNG / JPG / We
 ## Milestones
 
 - **M0 Scaffold + M1 TS MVP: done.** Context menu PNG/JPG/WebP, per-site permission, quality and Save As settings, error badge, unit + e2e tests, CI.
-- **M2 Rust/WASM.** AVIF encoder (`ravif`/rav1e compiled to wasm32 with wasm-pack, `--target web`), "compress to X KB" (binary search on quality). Runs in a Worker started from the offscreen document (Chrome) or background page (Firefox). CSP `script-src 'self' 'wasm-unsafe-eval'`. Rust source in `wasm/`, built .wasm committed or built in CI (decide), readable source for AMO. Needs rustup + `wasm32-unknown-unknown` + wasm-pack on Grant's machine.
-- **M3 UI.** Welcome page (explains per-site access), resize option, popup or richer options page, review prompt, report-a-problem link (version, browser, language only), support links.
+- **M2 Rust/WASM: done.** `wasm/`: ravif 0.13 (rav1e, no asm/threading features), plain C ABI (`alloc`, `encode`, `dealloc`), no wasm-bindgen or wasm-pack: only rustup + `wasm32-unknown-unknown`. v_frame tags one enum with `#[wasm_bindgen]`, so the module lists 4 placeholder imports; the worker passes throwing stubs. Built .wasm is committed at `src/assets/avif.wasm` (`pnpm wasm` rebuilds; CI rebuilds from source). One Worker per encode (frees memory). Speed 10: ~1.5 s for 1200x1200, ~13 s for 12 MP. Max file size = binary search on quality (`fit.ts`). Max width/height resize. Grant's machine: Rust 1.100 with the `x86_64-pc-windows-gnu` host (no Visual Studio needed).
+- **M3 UI.** Welcome page (explains per-site access), richer options page, review prompt, report-a-problem link (version, browser, language only), support links.
 - **M4 i18n.** Priority locales as in PlainSight. Menu label must match each browser's own wording for "Save image as" in that language: mark unverified with `TODO(verify)`.
 - **M5 Cross-browser.** Firefox MV3 desktop (menus persistence, blob URL lifetime with Save As dialog, user gesture), Edge. Fill `docs/QA.md` per browser.
 - **M6 Store packaging.** Release workflow zips + Firefox sources zip, listing files per locale, privacy page, icon brief, screenshots plan.
@@ -49,4 +49,3 @@ Cross-browser extension: right-click any image, "Save image as" > PNG / JPG / We
 
 1. Final name (working name: PixelSave) and whether the GitHub repo is public from day one.
 2. Chrome Web Store publisher limit is 2 extensions: request an increase in the Developer Dashboard before M6, or launch on Edge and Firefox first.
-3. Commit the built .wasm or build it in CI (M2).
