@@ -44,7 +44,7 @@ Cross-browser extension: right-click any image, "Save image as" > PNG / JPG / We
 - **M4 i18n: done.** 19 locales (`test/i18n.test.ts` checks keys, placeholders, store limits, no em dashes). Shared strings copied from PlainSight. `menuSaveAs` (and `welcomeStep2`, which quotes it) is `TODO(verify)` in every locale: it should match the browser's own "Save image as" wording.
 - **M5 Cross-browser: done.** `pnpm e2e` (Playwright Chromium), `pnpm e2e:edge` (installed Edge, found automatically), `pnpm e2e:firefox` (installed Firefox over WebDriver BiDi with Node's WebSocket; needs `MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1`, set by the script). Firefox drives saves through the welcome tab, the same 'save' message path as the allow window. The wasm ships as `public/avif.wasm` (a Vite `?url` import was inlined as base64 in Firefox's IIFE background build).
 - **M6 Store packaging: done.** `store/icon.svg` -> `public/icon/*.png` and `store/assets/*` via `pnpm store:assets`. `store/listing/en.md`, `store/privacy.md` (permission justifications, AMO reviewer notes), `store/assets.md`, `docs/RELEASING.md`, release and submit workflows. `pnpm wasm` remaps local paths out of the binary (`CARGO_ENCODED_RUSTFLAGS`).
-- **Next.** Store listing translations (`store/listing/<locale>.md`), real right-click checks in `docs/QA.md`, GitHub repo and first release.
+- **Next.** Native review of translations (UI and `store/listing/<locale>.md`, checked by `test/listing.test.ts`), real right-click checks in `docs/QA.md`, GitHub repo and first release.
 
 ## Open decisions for Grant
 
