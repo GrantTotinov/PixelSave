@@ -8,8 +8,8 @@ import { requestSite } from '../lib/site';
 import { loadStats } from '../lib/stats';
 
 export default defineBackground(() => {
-  browser.runtime.onInstalled.addListener(async ({ reason }) => {
-    await browser.contextMenus.removeAll(); // an update keeps the old items in some browsers
+  const createMenus = async () => {
+    await browser.contextMenus.removeAll(); // creating an existing id fails
     browser.contextMenus.create({ id: 'save', title: t('menuSaveAs'), contexts: ['image'] });
     for (const format of Object.keys(FORMATS) as Format[]) {
       browser.contextMenus.create({
@@ -19,6 +19,12 @@ export default defineBackground(() => {
         contexts: ['image'],
       });
     }
+  };
+  // Also on startup: Chrome keeps the menu across restarts, Firefox's event page may not.
+  browser.runtime.onStartup.addListener(() => void createMenus());
+
+  browser.runtime.onInstalled.addListener(async ({ reason }) => {
+    await createMenus();
     if (reason === 'install') {
       await browser.storage.local.set({ installedAt: Date.now() });
       await browser.tabs.create({ url: browser.runtime.getURL('/welcome.html') });
@@ -95,7 +101,7 @@ export default defineBackground(() => {
       await saved();
     } catch (err) {
       // Firefox rejects when the user closes the Save As dialog. That is not an error.
-      if (String(err).includes('canceled by the user')) return;
+      if (String(err).includes('canceled by the user')) return clearBadge();
       console.error(err);
       await showError(err instanceof SaveError ? err.key : 'errorGeneric');
     }
