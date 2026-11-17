@@ -130,6 +130,9 @@
   "supportLink": {
     "message": "GitHub でスポンサーになる"
   },
+  "starGithub": {
+    "message": "GitHub でスター"
+  },
   "moreFromDeveloper": {
     "message": "開発者のほかの拡張機能"
   },

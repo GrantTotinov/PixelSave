@@ -71,6 +71,7 @@ $('version').textContent = t('version', version);
 const links: Record<string, string> = {
   coffee: COFFEE_URL,
   sponsor: SPONSORS_URL,
+  star: REPO_URL,
   'ai-exporter': AI_EXPORTER_URL,
   plainsight: PLAINSIGHT_URL,
   source: REPO_URL,

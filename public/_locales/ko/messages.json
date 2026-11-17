@@ -130,6 +130,9 @@
   "supportLink": {
     "message": "GitHub에서 후원하기"
   },
+  "starGithub": {
+    "message": "GitHub에서 별 주기"
+  },
   "moreFromDeveloper": {
     "message": "개발자의 다른 확장 프로그램"
   },

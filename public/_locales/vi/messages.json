@@ -130,6 +130,9 @@
   "supportLink": {
     "message": "Tài trợ trên GitHub"
   },
+  "starGithub": {
+    "message": "Gắn sao trên GitHub"
+  },
   "moreFromDeveloper": {
     "message": "Thêm từ nhà phát triển"
   },

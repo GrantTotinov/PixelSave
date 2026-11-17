@@ -130,6 +130,9 @@
   "supportLink": {
     "message": "GitHub'da sponsor ol"
   },
+  "starGithub": {
+    "message": "GitHub'da yıldız ver"
+  },
   "moreFromDeveloper": {
     "message": "Geliştiricinin diğer ürünleri"
   },

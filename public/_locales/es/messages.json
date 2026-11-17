@@ -130,6 +130,9 @@
   "supportLink": {
     "message": "Patrocinar en GitHub"
   },
+  "starGithub": {
+    "message": "Estrella en GitHub"
+  },
   "moreFromDeveloper": {
     "message": "Más del desarrollador"
   },

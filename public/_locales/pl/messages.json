@@ -130,6 +130,9 @@
   "supportLink": {
     "message": "Wesprzyj na GitHubie"
   },
+  "starGithub": {
+    "message": "Gwiazdka na GitHubie"
+  },
   "moreFromDeveloper": {
     "message": "Więcej od autora"
   },

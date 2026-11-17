@@ -130,6 +130,9 @@
   "supportLink": {
     "message": "在 GitHub 上贊助"
   },
+  "starGithub": {
+    "message": "在 GitHub 上加星"
+  },
   "moreFromDeveloper": {
     "message": "開發者的其他作品"
   },
