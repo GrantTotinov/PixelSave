@@ -1,3 +1,0 @@
-# WebAssembly SIMD: Chrome 91+, Firefox 89+. Lets the compiler vectorize rav1e's Rust code.
-[target.wasm32-unknown-unknown]
-rustflags = ["-C", "target-feature=+simd128"]

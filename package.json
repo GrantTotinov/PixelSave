@@ -26,7 +26,8 @@
     "postinstall": "wxt prepare",
     "wasm": "node scripts/build-wasm.ts",
     "e2e:firefox": "wxt build -b firefox --mv3 --mode e2e && node scripts/e2e-firefox.ts",
-    "e2e:edge": "wxt build -b edge --mode e2e && node scripts/e2e.ts --edge"
+    "e2e:edge": "wxt build -b edge --mode e2e && node scripts/e2e.ts --edge",
+    "store:assets": "node scripts/store-assets.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

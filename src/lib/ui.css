@@ -4,7 +4,7 @@
   --fg: #1b1f23;
   --muted: #5b6570;
   --line: #d9dee3;
-  --accent: #0f766e;
+  --accent: #6d28d9;
   --accent-fg: #ffffff;
   --card: #f4f6f8;
   --error: #b3261e;
@@ -15,8 +15,8 @@
     --fg: #e8eaed;
     --muted: #a0a8b0;
     --line: #34383d;
-    --accent: #2dd4bf;
-    --accent-fg: #0b1513;
+    --accent: #a78bfa;
+    --accent-fg: #160b2e;
     --card: #212428;
     --error: #f2b8b5;
   }

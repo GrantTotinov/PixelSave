@@ -4,19 +4,26 @@
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
-const rustup = join(
-  homedir(),
-  '.cargo',
-  'bin',
-  process.platform === 'win32' ? 'cargo.exe' : 'cargo',
-);
+const cargoHome = process.env.CARGO_HOME ?? join(homedir(), '.cargo');
+const rustup = join(cargoHome, 'bin', process.platform === 'win32' ? 'cargo.exe' : 'cargo');
 const cargo = existsSync(rustup) ? rustup : 'cargo';
-// cwd wasm/: cargo reads wasm/.cargo/config.toml (SIMD flags) from the working directory.
+
+const flags = [
+  // WebAssembly SIMD (Chrome 91+, Firefox 89+) lets the compiler vectorize rav1e's Rust code.
+  '-C',
+  'target-feature=+simd128',
+  // Keep local paths (user name, cargo cache) out of the shipped binary. Panic messages embed
+  // source paths; with these, builds on different machines match more closely too.
+  `--remap-path-prefix=${cargoHome}=/cargo`,
+  `--remap-path-prefix=${resolve('wasm')}=/pixelsave`,
+];
 const build = spawnSync(cargo, ['build', '--release', '--target', 'wasm32-unknown-unknown'], {
   cwd: 'wasm',
   stdio: 'inherit',
+  // Encoded form: paths may contain spaces. Replaces any RUSTFLAGS from the environment.
+  env: { ...process.env, CARGO_ENCODED_RUSTFLAGS: flags.join('\x1f') },
 });
 if (build.status !== 0) process.exit(build.status ?? 1);
 

@@ -4,7 +4,7 @@ Right-click any image and save it as PNG, JPG, WebP or AVIF. The image is conver
 
 A transparent, open source replacement for "Save image as Type", which was removed from the Chrome Web Store in 2026.
 
-> Screenshots: coming with the first store release.
+![Right-click an image, Save image as, then PNG, JPG, WebP or AVIF](store/assets/1-menu.png)
 
 ## Install
 
@@ -60,6 +60,9 @@ pnpm dev          # Chrome with live reload
 pnpm test         # unit tests
 pnpm e2e          # real saves in Playwright Chromium against a local server
 pnpm build        # Chrome, Edge and Firefox
+pnpm e2e:edge     # the same in the installed Microsoft Edge
+pnpm e2e:firefox  # real saves in the installed Firefox (WebDriver BiDi)
+pnpm store:assets # icons and store images from store/icon.svg
 pnpm wasm         # rebuild public/avif.wasm from wasm/ (needs Rust + wasm32-unknown-unknown)
 ```
 

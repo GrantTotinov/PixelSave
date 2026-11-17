@@ -37,4 +37,8 @@ export default defineConfig({
       },
     }),
   }),
+  zip: {
+    // AMO rebuilds from the sources zip: it needs the Rust source but not build output.
+    excludeSources: ['wasm/target/**', 'store/**', '.playwright-mcp/**'],
+  },
 });
