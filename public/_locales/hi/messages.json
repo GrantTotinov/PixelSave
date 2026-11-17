@@ -1,0 +1,159 @@
+{
+  "extName": {
+    "message": "PixelSave: इमेज को PNG, JPG, WebP या AVIF में सेव करें",
+    "description": "Store and toolbar name. Max 75 characters. Keep \"PixelSave\"."
+  },
+  "extDescription": {
+    "message": "इमेज पर राइट-क्लिक करके PNG, JPG, WebP या AVIF में सेव करें। आपके डिवाइस पर ही बदली जाती है। मुफ़्त, ओपन सोर्स, कोई ट्रैकिंग नहीं।",
+    "description": "Max 132 characters."
+  },
+  "menuSaveAs": {
+    "message": "इमेज को इस रूप में सेव करें",
+    "description": "TODO(verify): Chrome's own wording for \"Save image as\" in this language."
+  },
+  "optionsTitle": {
+    "message": "PixelSave की सेटिंग"
+  },
+  "quality": {
+    "message": "JPG, WebP और AVIF की क्वालिटी"
+  },
+  "qualityHint": {
+    "message": "कम क्वालिटी से फ़ाइलें छोटी बनती हैं। PNG की क्वालिटी कभी कम नहीं होती।"
+  },
+  "maxKB": {
+    "message": "फ़ाइल का ज़्यादा से ज़्यादा साइज़ (KB)"
+  },
+  "maxKBHint": {
+    "message": "JPG, WebP और AVIF के लिए, क्वालिटी तब तक कम की जाती है जब तक फ़ाइल तय साइज़ में न आ जाए। अगर फिर भी न आए, तो PixelSave सबसे छोटा वर्शन सेव करता है।"
+  },
+  "maxSide": {
+    "message": "ज़्यादा से ज़्यादा चौड़ाई या ऊंचाई (पिक्सल)"
+  },
+  "maxSideHint": {
+    "message": "बड़ी इमेज छोटी कर दी जाती हैं। छोटी इमेज का साइज़ वैसा ही रहता है।"
+  },
+  "noLimit": {
+    "message": "कोई सीमा नहीं",
+    "description": "Placeholder of an empty size field."
+  },
+  "askWhereToSave": {
+    "message": "हर इमेज के लिए पूछें कि उसे कहां सेव करना है"
+  },
+  "askWhereToSaveHint": {
+    "message": "बंद होने पर, इमेज सीधे आपके डाउनलोड फ़ोल्डर में जाती हैं।"
+  },
+  "sitesHint": {
+    "message": "किसी साइट से पहली बार इमेज सेव करने पर PixelSave उस साइट का ऐक्सेस मांगता है, और सिर्फ़ आपकी चुनी हुई इमेज पढ़ता है। आप अपने ब्राउज़र की एक्सटेंशन सेटिंग में साइटें देख और हटा सकते हैं।"
+  },
+  "allowTitle": {
+    "message": "क्या PixelSave को यह इमेज पढ़ने की अनुमति देनी है?"
+  },
+  "allowText": {
+    "message": "इमेज बदलने के लिए PixelSave को $HOST$ का ऐक्सेस चाहिए। आपका ब्राउज़र आपसे पुष्टि करने को कहेगा।",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "images.example.com"
+      }
+    }
+  },
+  "allowPrivacy": {
+    "message": "इमेज आपके डिवाइस पर ही बदली जाती है। कुछ भी अपलोड नहीं होता।"
+  },
+  "allowButton": {
+    "message": "अनुमति दें और सेव करें"
+  },
+  "allowCancel": {
+    "message": "रद्द करें"
+  },
+  "errorPermission": {
+    "message": "PixelSave: सेव नहीं हुई। इमेज पढ़ने के लिए उसकी साइट का ऐक्सेस चाहिए।"
+  },
+  "errorFetch": {
+    "message": "PixelSave: इमेज को उसकी साइट से लोड नहीं किया जा सका।"
+  },
+  "errorDecode": {
+    "message": "PixelSave: इस इमेज फ़ॉर्मैट को पढ़ा नहीं जा सकता।"
+  },
+  "errorEncode": {
+    "message": "PixelSave: आपका ब्राउज़र इस इमेज को उस फ़ॉर्मैट में सेव नहीं कर सकता।"
+  },
+  "errorGeneric": {
+    "message": "PixelSave: इमेज सेव नहीं की जा सकी।"
+  },
+  "welcomeTitle": {
+    "message": "PixelSave तैयार है"
+  },
+  "welcomeStep1": {
+    "message": "किसी वेबसाइट पर किसी भी इमेज पर राइट-क्लिक करें।"
+  },
+  "welcomeStep2": {
+    "message": "\"इमेज को इस रूप में सेव करें\" चुनें, फिर PNG, JPG, WebP या AVIF चुनें।"
+  },
+  "welcomeStep3": {
+    "message": "किसी साइट से पहली बार सेव करने पर, आपका ब्राउज़र आपसे उस साइट पर PixelSave को अनुमति देने के लिए कहेगा। PixelSave कभी भी सभी वेबसाइटों का ऐक्सेस नहीं मांगता और सिर्फ़ आपकी चुनी हुई इमेज पढ़ता है।"
+  },
+  "welcomePrivacy": {
+    "message": "इमेज आपके डिवाइस पर ही बदली जाती हैं। कुछ भी अपलोड नहीं होता, कुछ भी ट्रैक नहीं होता।"
+  },
+  "openSettings": {
+    "message": "सेटिंग खोलें"
+  },
+  "savedCount": {
+    "message": "PixelSave से सेव की गई इमेज: $COUNT$",
+    "description": "Counted on this device only.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "reviewPrompt": {
+    "message": "क्या PixelSave आपके काम आ रहा है?"
+  },
+  "reviewLink": {
+    "message": "समीक्षा लिखें"
+  },
+  "dismiss": {
+    "message": "बंद करें"
+  },
+  "supportTitle": {
+    "message": "PixelSave को सपोर्ट करें"
+  },
+  "supportText": {
+    "message": "PixelSave मुफ़्त और ओपन सोर्स है, इसमें न कोई विज्ञापन है, न ट्रैकिंग। अगर इससे आपका समय बचता है, तो आप इसके विकास में मदद कर सकते हैं।"
+  },
+  "buyCoffee": {
+    "message": "मुझे एक कॉफ़ी पिलाएं"
+  },
+  "supportLink": {
+    "message": "GitHub पर स्पॉन्सर करें"
+  },
+  "moreFromDeveloper": {
+    "message": "डेवलपर की दूसरी चीज़ें"
+  },
+  "aiExporter": {
+    "message": "AI Exporter",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "plainSight": {
+    "message": "PlainSight",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "version": {
+    "message": "वर्शन $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "sourceCode": {
+    "message": "सोर्स कोड"
+  },
+  "reportProblem": {
+    "message": "समस्या की शिकायत करें"
+  }
+}

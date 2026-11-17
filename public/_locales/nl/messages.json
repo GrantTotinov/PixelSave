@@ -1,0 +1,159 @@
+{
+  "extName": {
+    "message": "PixelSave: afbeeldingen opslaan als PNG, JPG, WebP of AVIF",
+    "description": "Store and toolbar name. Max 75 characters. Keep \"PixelSave\"."
+  },
+  "extDescription": {
+    "message": "Rechtsklik op een afbeelding en sla die op als PNG, JPG, WebP of AVIF. Omgezet op je apparaat. Gratis, open source, geen tracking.",
+    "description": "Max 132 characters."
+  },
+  "menuSaveAs": {
+    "message": "Afbeelding opslaan als",
+    "description": "TODO(verify): Chrome's own wording for \"Save image as\" in this language."
+  },
+  "optionsTitle": {
+    "message": "PixelSave-instellingen"
+  },
+  "quality": {
+    "message": "Kwaliteit voor JPG, WebP en AVIF"
+  },
+  "qualityHint": {
+    "message": "Lager geeft kleinere bestanden. PNG is altijd verliesvrij."
+  },
+  "maxKB": {
+    "message": "Maximale bestandsgrootte (KB)"
+  },
+  "maxKBHint": {
+    "message": "Bij JPG, WebP en AVIF gaat de kwaliteit omlaag tot het bestand past. Lukt dat niet, dan slaat PixelSave de kleinste versie op."
+  },
+  "maxSide": {
+    "message": "Maximale breedte of hoogte (pixels)"
+  },
+  "maxSideHint": {
+    "message": "Grotere afbeeldingen worden verkleind. Kleinere houden hun formaat."
+  },
+  "noLimit": {
+    "message": "Geen limiet",
+    "description": "Placeholder of an empty size field."
+  },
+  "askWhereToSave": {
+    "message": "Vragen waar elke afbeelding moet worden opgeslagen"
+  },
+  "askWhereToSaveHint": {
+    "message": "Uit: afbeeldingen gaan direct naar je downloadmap."
+  },
+  "sitesHint": {
+    "message": "PixelSave vraagt toegang tot een site de eerste keer dat je er een afbeelding van opslaat, en leest alleen de afbeelding die je koos. Je kunt sites bekijken en verwijderen in de extensie-instellingen van je browser."
+  },
+  "allowTitle": {
+    "message": "PixelSave toestaan deze afbeelding te lezen?"
+  },
+  "allowText": {
+    "message": "Om de afbeelding om te zetten, heeft PixelSave toegang nodig tot $HOST$. Je browser vraagt je om te bevestigen.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "images.example.com"
+      }
+    }
+  },
+  "allowPrivacy": {
+    "message": "De afbeelding wordt op je apparaat omgezet. Er wordt niets geüpload."
+  },
+  "allowButton": {
+    "message": "Toestaan en opslaan"
+  },
+  "allowCancel": {
+    "message": "Annuleren"
+  },
+  "errorPermission": {
+    "message": "PixelSave: niet opgeslagen. Toegang tot de site van de afbeelding is nodig om de afbeelding te lezen."
+  },
+  "errorFetch": {
+    "message": "PixelSave: kan de afbeelding niet laden van de site."
+  },
+  "errorDecode": {
+    "message": "PixelSave: dit afbeeldingsformaat kan niet worden gelezen."
+  },
+  "errorEncode": {
+    "message": "PixelSave: je browser kan deze afbeelding niet in dat formaat opslaan."
+  },
+  "errorGeneric": {
+    "message": "PixelSave: de afbeelding kon niet worden opgeslagen."
+  },
+  "welcomeTitle": {
+    "message": "PixelSave is klaar"
+  },
+  "welcomeStep1": {
+    "message": "Klik met rechts op een afbeelding op een website."
+  },
+  "welcomeStep2": {
+    "message": "Kies \"Afbeelding opslaan als\" en daarna PNG, JPG, WebP of AVIF."
+  },
+  "welcomeStep3": {
+    "message": "De eerste keer dat je iets van een site opslaat, vraagt je browser of je PixelSave op die site toestaat. PixelSave vraagt nooit toegang tot alle websites en leest alleen de afbeelding die je koos."
+  },
+  "welcomePrivacy": {
+    "message": "Afbeeldingen worden op je apparaat omgezet. Niets wordt geüpload, niets wordt gevolgd."
+  },
+  "openSettings": {
+    "message": "Instellingen openen"
+  },
+  "savedCount": {
+    "message": "Afbeeldingen opgeslagen met PixelSave: $COUNT$",
+    "description": "Counted on this device only.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "reviewPrompt": {
+    "message": "Werkt PixelSave goed voor je?"
+  },
+  "reviewLink": {
+    "message": "Schrijf een review"
+  },
+  "dismiss": {
+    "message": "Sluiten"
+  },
+  "supportTitle": {
+    "message": "Steun PixelSave"
+  },
+  "supportText": {
+    "message": "PixelSave is gratis en open source, zonder advertenties en zonder tracking. Bespaart het je tijd, dan kun je de ontwikkeling steunen."
+  },
+  "buyCoffee": {
+    "message": "Trakteer me op koffie"
+  },
+  "supportLink": {
+    "message": "Sponsor op GitHub"
+  },
+  "moreFromDeveloper": {
+    "message": "Meer van de ontwikkelaar"
+  },
+  "aiExporter": {
+    "message": "AI Exporter",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "plainSight": {
+    "message": "PlainSight",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "version": {
+    "message": "Versie $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "sourceCode": {
+    "message": "Broncode"
+  },
+  "reportProblem": {
+    "message": "Probleem melden"
+  }
+}

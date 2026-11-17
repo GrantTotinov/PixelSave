@@ -1,0 +1,159 @@
+{
+  "extName": {
+    "message": "PixelSave: Запази изображение като PNG, JPG, WebP или AVIF",
+    "description": "Store and toolbar name. Max 75 characters. Keep \"PixelSave\"."
+  },
+  "extDescription": {
+    "message": "Запазвайте изображения като PNG, JPG, WebP или AVIF с десен клик. Локално преобразуване. Безплатно, отворен код, без проследяване.",
+    "description": "Max 132 characters."
+  },
+  "menuSaveAs": {
+    "message": "Запазване на изображението като",
+    "description": "TODO(verify): Chrome's own wording for \"Save image as\" in this language."
+  },
+  "optionsTitle": {
+    "message": "Настройки на PixelSave"
+  },
+  "quality": {
+    "message": "Качество за JPG, WebP и AVIF"
+  },
+  "qualityHint": {
+    "message": "По-ниското качество дава по-малки файлове. PNG винаги е без загуби."
+  },
+  "maxKB": {
+    "message": "Максимален размер на файла (KB)"
+  },
+  "maxKBHint": {
+    "message": "За JPG, WebP и AVIF качеството се намалява, докато файлът се побере. Ако не може, PixelSave запазва най-малката версия."
+  },
+  "maxSide": {
+    "message": "Максимална ширина или височина (в пиксели)"
+  },
+  "maxSideHint": {
+    "message": "По-големите изображения се смаляват. По-малките запазват размера си."
+  },
+  "noLimit": {
+    "message": "Без ограничение",
+    "description": "Placeholder of an empty size field."
+  },
+  "askWhereToSave": {
+    "message": "Питане къде да се запазва всяко изображение"
+  },
+  "askWhereToSaveHint": {
+    "message": "Изключено: изображенията отиват направо в папката за изтегляния."
+  },
+  "sitesHint": {
+    "message": "PixelSave иска достъп до даден сайт първия път, когато запазвате изображение от него, и чете само избраното изображение. Можете да видите и премахнете сайтовете в настройките за разширения на браузъра."
+  },
+  "allowTitle": {
+    "message": "Да се разреши ли на PixelSave да прочете това изображение?"
+  },
+  "allowText": {
+    "message": "За да преобразува изображението, PixelSave се нуждае от достъп до $HOST$. Браузърът ще ви помоли да потвърдите.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "images.example.com"
+      }
+    }
+  },
+  "allowPrivacy": {
+    "message": "Изображението се преобразува на устройството ви. Нищо не се качва."
+  },
+  "allowButton": {
+    "message": "Разреши и запази"
+  },
+  "allowCancel": {
+    "message": "Отказ"
+  },
+  "errorPermission": {
+    "message": "PixelSave: не е запазено. За да прочете изображението, е нужен достъп до сайта му."
+  },
+  "errorFetch": {
+    "message": "PixelSave: изображението не можа да се зареди от сайта си."
+  },
+  "errorDecode": {
+    "message": "PixelSave: този формат на изображение не може да бъде прочетен."
+  },
+  "errorEncode": {
+    "message": "PixelSave: браузърът ви не може да запази това изображение в този формат."
+  },
+  "errorGeneric": {
+    "message": "PixelSave: изображението не можа да бъде запазено."
+  },
+  "welcomeTitle": {
+    "message": "PixelSave е готов"
+  },
+  "welcomeStep1": {
+    "message": "Щракнете с десния бутон върху което и да е изображение в уебсайт."
+  },
+  "welcomeStep2": {
+    "message": "Изберете „Запазване на изображението като“, след това PNG, JPG, WebP или AVIF."
+  },
+  "welcomeStep3": {
+    "message": "Първия път, когато запазвате изображение от даден сайт, браузърът ще ви помоли да разрешите PixelSave на този сайт. PixelSave никога не иска достъп до всички уебсайтове и чете само избраното изображение."
+  },
+  "welcomePrivacy": {
+    "message": "Изображенията се преобразуват на устройството ви. Нищо не се качва и нищо не се проследява."
+  },
+  "openSettings": {
+    "message": "Отвори настройките"
+  },
+  "savedCount": {
+    "message": "Изображения, запазени с PixelSave: $COUNT$",
+    "description": "Counted on this device only.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "reviewPrompt": {
+    "message": "Полезен ли ви е PixelSave?"
+  },
+  "reviewLink": {
+    "message": "Напишете отзив"
+  },
+  "dismiss": {
+    "message": "Затвори"
+  },
+  "supportTitle": {
+    "message": "Подкрепете PixelSave"
+  },
+  "supportText": {
+    "message": "PixelSave е безплатен и с отворен код, без реклами и без проследяване. Ако ви спестява време, можете да подкрепите разработката му."
+  },
+  "buyCoffee": {
+    "message": "Почерпи ме кафе"
+  },
+  "supportLink": {
+    "message": "Спонсорирайте в GitHub"
+  },
+  "moreFromDeveloper": {
+    "message": "Още от разработчика"
+  },
+  "aiExporter": {
+    "message": "AI Exporter",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "plainSight": {
+    "message": "PlainSight",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "version": {
+    "message": "Версия $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "sourceCode": {
+    "message": "Изходен код"
+  },
+  "reportProblem": {
+    "message": "Съобщи за проблем"
+  }
+}

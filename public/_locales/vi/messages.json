@@ -1,0 +1,159 @@
+{
+  "extName": {
+    "message": "PixelSave: Lưu hình ảnh thành PNG, JPG, WebP hoặc AVIF",
+    "description": "Store and toolbar name. Max 75 characters. Keep \"PixelSave\"."
+  },
+  "extDescription": {
+    "message": "Nhấp chuột phải vào ảnh bất kỳ để lưu thành PNG, JPG, WebP hoặc AVIF. Chuyển đổi trên máy. Miễn phí, mã nguồn mở, không theo dõi.",
+    "description": "Max 132 characters."
+  },
+  "menuSaveAs": {
+    "message": "Lưu hình ảnh thành",
+    "description": "TODO(verify): Chrome's own wording for \"Save image as\" in this language."
+  },
+  "optionsTitle": {
+    "message": "Cài đặt PixelSave"
+  },
+  "quality": {
+    "message": "Chất lượng cho JPG, WebP và AVIF"
+  },
+  "qualityHint": {
+    "message": "Thấp hơn thì tệp nhỏ hơn. PNG luôn giữ nguyên chất lượng."
+  },
+  "maxKB": {
+    "message": "Kích thước tệp tối đa (KB)"
+  },
+  "maxKBHint": {
+    "message": "Với JPG, WebP và AVIF, chất lượng sẽ giảm dần cho đến khi tệp vừa giới hạn. Nếu không thể vừa, PixelSave sẽ lưu phiên bản nhỏ nhất."
+  },
+  "maxSide": {
+    "message": "Chiều rộng hoặc chiều cao tối đa (pixel)"
+  },
+  "maxSideHint": {
+    "message": "Hình ảnh lớn hơn sẽ được thu nhỏ. Hình ảnh nhỏ hơn giữ nguyên kích thước."
+  },
+  "noLimit": {
+    "message": "Không giới hạn",
+    "description": "Placeholder of an empty size field."
+  },
+  "askWhereToSave": {
+    "message": "Hỏi vị trí lưu cho mỗi hình ảnh"
+  },
+  "askWhereToSaveHint": {
+    "message": "Tắt: hình ảnh được lưu thẳng vào thư mục tải xuống."
+  },
+  "sitesHint": {
+    "message": "PixelSave xin quyền truy cập một trang web vào lần đầu bạn lưu hình ảnh từ trang đó và chỉ đọc hình ảnh bạn đã chọn. Bạn có thể xem và xóa các trang web trong phần cài đặt tiện ích của trình duyệt."
+  },
+  "allowTitle": {
+    "message": "Cho phép PixelSave đọc hình ảnh này?"
+  },
+  "allowText": {
+    "message": "Để chuyển đổi hình ảnh, PixelSave cần quyền truy cập $HOST$. Trình duyệt sẽ yêu cầu bạn xác nhận.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "images.example.com"
+      }
+    }
+  },
+  "allowPrivacy": {
+    "message": "Hình ảnh được chuyển đổi trên thiết bị của bạn. Không có gì được tải lên."
+  },
+  "allowButton": {
+    "message": "Cho phép và lưu"
+  },
+  "allowCancel": {
+    "message": "Hủy"
+  },
+  "errorPermission": {
+    "message": "PixelSave: chưa lưu. Cần quyền truy cập trang web chứa hình ảnh để đọc hình ảnh."
+  },
+  "errorFetch": {
+    "message": "PixelSave: không thể tải hình ảnh từ trang web chứa nó."
+  },
+  "errorDecode": {
+    "message": "PixelSave: không thể đọc định dạng hình ảnh này."
+  },
+  "errorEncode": {
+    "message": "PixelSave: trình duyệt của bạn không thể lưu hình ảnh này ở định dạng đó."
+  },
+  "errorGeneric": {
+    "message": "PixelSave: không thể lưu hình ảnh."
+  },
+  "welcomeTitle": {
+    "message": "PixelSave đã sẵn sàng"
+  },
+  "welcomeStep1": {
+    "message": "Nhấp chuột phải vào hình ảnh bất kỳ trên một trang web."
+  },
+  "welcomeStep2": {
+    "message": "Chọn \"Lưu hình ảnh thành\", sau đó chọn PNG, JPG, WebP hoặc AVIF."
+  },
+  "welcomeStep3": {
+    "message": "Lần đầu bạn lưu từ một trang web, trình duyệt sẽ hỏi bạn có cho phép PixelSave trên trang đó không. PixelSave không bao giờ xin quyền truy cập mọi trang web và chỉ đọc hình ảnh bạn đã chọn."
+  },
+  "welcomePrivacy": {
+    "message": "Hình ảnh được chuyển đổi trên thiết bị của bạn. Không tải lên, không theo dõi."
+  },
+  "openSettings": {
+    "message": "Mở cài đặt"
+  },
+  "savedCount": {
+    "message": "Số hình ảnh đã lưu bằng PixelSave: $COUNT$",
+    "description": "Counted on this device only.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "reviewPrompt": {
+    "message": "PixelSave có hữu ích với bạn không?"
+  },
+  "reviewLink": {
+    "message": "Viết đánh giá"
+  },
+  "dismiss": {
+    "message": "Đóng"
+  },
+  "supportTitle": {
+    "message": "Ủng hộ PixelSave"
+  },
+  "supportText": {
+    "message": "PixelSave miễn phí và mã nguồn mở, không quảng cáo, không theo dõi. Nếu nó giúp bạn tiết kiệm thời gian, bạn có thể ủng hộ việc phát triển."
+  },
+  "buyCoffee": {
+    "message": "Mời tôi một ly cà phê"
+  },
+  "supportLink": {
+    "message": "Tài trợ trên GitHub"
+  },
+  "moreFromDeveloper": {
+    "message": "Thêm từ nhà phát triển"
+  },
+  "aiExporter": {
+    "message": "AI Exporter",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "plainSight": {
+    "message": "PlainSight",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "version": {
+    "message": "Phiên bản $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "sourceCode": {
+    "message": "Mã nguồn"
+  },
+  "reportProblem": {
+    "message": "Báo cáo sự cố"
+  }
+}

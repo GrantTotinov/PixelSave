@@ -1,0 +1,159 @@
+{
+  "extName": {
+    "message": "PixelSave: 画像を PNG、JPG、WebP、AVIF で保存",
+    "description": "Store and toolbar name. Max 75 characters. Keep \"PixelSave\"."
+  },
+  "extDescription": {
+    "message": "画像を右クリックして PNG、JPG、WebP、AVIF で保存。変換はお使いのデバイス上で行われます。無料、オープンソース、トラッキングなし。",
+    "description": "Max 132 characters."
+  },
+  "menuSaveAs": {
+    "message": "名前を付けて画像を保存",
+    "description": "TODO(verify): Chrome's own wording for \"Save image as\" in this language."
+  },
+  "optionsTitle": {
+    "message": "PixelSave の設定"
+  },
+  "quality": {
+    "message": "JPG、WebP、AVIF の画質"
+  },
+  "qualityHint": {
+    "message": "低くするほどファイルが小さくなります。PNG は常に画質を落とさずに保存されます。"
+  },
+  "maxKB": {
+    "message": "最大ファイルサイズ（KB）"
+  },
+  "maxKBHint": {
+    "message": "JPG、WebP、AVIF では、ファイルが収まるまで画質を下げます。収まらない場合、PixelSave は最も小さいバージョンを保存します。"
+  },
+  "maxSide": {
+    "message": "最大の幅または高さ（ピクセル）"
+  },
+  "maxSideHint": {
+    "message": "これより大きい画像は縮小されます。小さい画像はそのままのサイズです。"
+  },
+  "noLimit": {
+    "message": "制限なし",
+    "description": "Placeholder of an empty size field."
+  },
+  "askWhereToSave": {
+    "message": "画像ごとに保存場所を確認する"
+  },
+  "askWhereToSaveHint": {
+    "message": "オフにすると、画像はダウンロード フォルダに直接保存されます。"
+  },
+  "sitesHint": {
+    "message": "PixelSave は、サイトから初めて画像を保存するときにそのサイトへのアクセスを求め、選んだ画像だけを読み取ります。サイトの確認や削除は、ブラウザの拡張機能の設定から行えます。"
+  },
+  "allowTitle": {
+    "message": "PixelSave にこの画像の読み取りを許可しますか？"
+  },
+  "allowText": {
+    "message": "画像を変換するには、PixelSave に $HOST$ へのアクセスが必要です。ブラウザで確認を求められます。",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "images.example.com"
+      }
+    }
+  },
+  "allowPrivacy": {
+    "message": "画像はお使いのデバイス上で変換されます。何もアップロードされません。"
+  },
+  "allowButton": {
+    "message": "許可して保存"
+  },
+  "allowCancel": {
+    "message": "キャンセル"
+  },
+  "errorPermission": {
+    "message": "PixelSave: 保存できませんでした。画像を読み取るには、画像のサイトへのアクセスが必要です。"
+  },
+  "errorFetch": {
+    "message": "PixelSave: サイトから画像を読み込めませんでした。"
+  },
+  "errorDecode": {
+    "message": "PixelSave: この画像形式は読み取れません。"
+  },
+  "errorEncode": {
+    "message": "PixelSave: お使いのブラウザでは、この画像をその形式で保存できません。"
+  },
+  "errorGeneric": {
+    "message": "PixelSave: 画像を保存できませんでした。"
+  },
+  "welcomeTitle": {
+    "message": "PixelSave の準備ができました"
+  },
+  "welcomeStep1": {
+    "message": "ウェブサイト上の画像を右クリックします。"
+  },
+  "welcomeStep2": {
+    "message": "「名前を付けて画像を保存」を選び、PNG、JPG、WebP、AVIF のいずれかを選びます。"
+  },
+  "welcomeStep3": {
+    "message": "サイトから初めて保存するときに、そのサイトで PixelSave を許可するようブラウザから求められます。PixelSave がすべてのウェブサイトへのアクセスを求めることはなく、選んだ画像だけを読み取ります。"
+  },
+  "welcomePrivacy": {
+    "message": "画像はお使いのデバイス上で変換されます。アップロードもトラッキングもありません。"
+  },
+  "openSettings": {
+    "message": "設定を開く"
+  },
+  "savedCount": {
+    "message": "PixelSave で保存した画像: $COUNT$",
+    "description": "Counted on this device only.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "reviewPrompt": {
+    "message": "PixelSave は役に立っていますか？"
+  },
+  "reviewLink": {
+    "message": "レビューを書く"
+  },
+  "dismiss": {
+    "message": "閉じる"
+  },
+  "supportTitle": {
+    "message": "PixelSave を支援"
+  },
+  "supportText": {
+    "message": "PixelSave は無料のオープンソースで、広告もトラッキングもありません。時間の節約に役立ったら、開発を支援していただけます。"
+  },
+  "buyCoffee": {
+    "message": "コーヒーをおごる"
+  },
+  "supportLink": {
+    "message": "GitHub でスポンサーになる"
+  },
+  "moreFromDeveloper": {
+    "message": "開発者のほかの拡張機能"
+  },
+  "aiExporter": {
+    "message": "AI Exporter",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "plainSight": {
+    "message": "PlainSight",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "version": {
+    "message": "バージョン $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "sourceCode": {
+    "message": "ソースコード"
+  },
+  "reportProblem": {
+    "message": "問題を報告"
+  }
+}

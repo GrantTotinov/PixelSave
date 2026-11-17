@@ -1,0 +1,159 @@
+{
+  "extName": {
+    "message": "PixelSave: Simpan gambar sebagai PNG, JPG, WebP, atau AVIF",
+    "description": "Store and toolbar name. Max 75 characters. Keep \"PixelSave\"."
+  },
+  "extDescription": {
+    "message": "Klik kanan gambar, simpan sebagai PNG, JPG, WebP, atau AVIF. Dikonversi di perangkat Anda. Gratis, open source, tanpa pelacakan.",
+    "description": "Max 132 characters."
+  },
+  "menuSaveAs": {
+    "message": "Simpan gambar sebagai",
+    "description": "TODO(verify): Chrome's own wording for \"Save image as\" in this language."
+  },
+  "optionsTitle": {
+    "message": "Setelan PixelSave"
+  },
+  "quality": {
+    "message": "Kualitas untuk JPG, WebP, dan AVIF"
+  },
+  "qualityHint": {
+    "message": "Makin rendah, makin kecil filenya. PNG selalu tanpa kehilangan kualitas."
+  },
+  "maxKB": {
+    "message": "Ukuran file maksimum (KB)"
+  },
+  "maxKBHint": {
+    "message": "Untuk JPG, WebP, dan AVIF, kualitas diturunkan sampai file muat. Jika tetap tidak muat, PixelSave menyimpan versi terkecil."
+  },
+  "maxSide": {
+    "message": "Lebar atau tinggi maksimum (piksel)"
+  },
+  "maxSideHint": {
+    "message": "Gambar yang lebih besar akan diperkecil. Gambar yang lebih kecil tidak diubah ukurannya."
+  },
+  "noLimit": {
+    "message": "Tanpa batas",
+    "description": "Placeholder of an empty size field."
+  },
+  "askWhereToSave": {
+    "message": "Tanyakan lokasi penyimpanan setiap gambar"
+  },
+  "askWhereToSaveHint": {
+    "message": "Nonaktif: gambar langsung masuk ke folder download Anda."
+  },
+  "sitesHint": {
+    "message": "PixelSave meminta akses ke situs saat Anda pertama kali menyimpan gambar dari situs itu, dan hanya membaca gambar yang Anda pilih. Anda bisa melihat dan menghapus situs di setelan ekstensi browser."
+  },
+  "allowTitle": {
+    "message": "Izinkan PixelSave membaca gambar ini?"
+  },
+  "allowText": {
+    "message": "Untuk mengonversi gambar, PixelSave memerlukan akses ke $HOST$. Browser Anda akan meminta konfirmasi.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "images.example.com"
+      }
+    }
+  },
+  "allowPrivacy": {
+    "message": "Gambar dikonversi di perangkat Anda. Tidak ada yang diunggah."
+  },
+  "allowButton": {
+    "message": "Izinkan dan simpan"
+  },
+  "allowCancel": {
+    "message": "Batal"
+  },
+  "errorPermission": {
+    "message": "PixelSave: tidak disimpan. Perlu akses ke situs gambar untuk membaca gambarnya."
+  },
+  "errorFetch": {
+    "message": "PixelSave: gambar tidak dapat dimuat dari situsnya."
+  },
+  "errorDecode": {
+    "message": "PixelSave: format gambar ini tidak dapat dibaca."
+  },
+  "errorEncode": {
+    "message": "PixelSave: browser Anda tidak dapat menyimpan gambar ini dalam format tersebut."
+  },
+  "errorGeneric": {
+    "message": "PixelSave: gambar tidak dapat disimpan."
+  },
+  "welcomeTitle": {
+    "message": "PixelSave siap digunakan"
+  },
+  "welcomeStep1": {
+    "message": "Klik kanan gambar apa pun di situs web."
+  },
+  "welcomeStep2": {
+    "message": "Pilih \"Simpan gambar sebagai\", lalu PNG, JPG, WebP, atau AVIF."
+  },
+  "welcomeStep3": {
+    "message": "Saat pertama kali menyimpan dari suatu situs, browser akan meminta Anda mengizinkan PixelSave di situs itu. PixelSave tidak pernah meminta akses ke semua situs web dan hanya membaca gambar yang Anda pilih."
+  },
+  "welcomePrivacy": {
+    "message": "Gambar dikonversi di perangkat Anda. Tidak ada yang diunggah, tidak ada yang dilacak."
+  },
+  "openSettings": {
+    "message": "Buka setelan"
+  },
+  "savedCount": {
+    "message": "Gambar yang disimpan dengan PixelSave: $COUNT$",
+    "description": "Counted on this device only.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "reviewPrompt": {
+    "message": "Apakah PixelSave berguna untuk Anda?"
+  },
+  "reviewLink": {
+    "message": "Beri ulasan"
+  },
+  "dismiss": {
+    "message": "Tutup"
+  },
+  "supportTitle": {
+    "message": "Dukung PixelSave"
+  },
+  "supportText": {
+    "message": "PixelSave gratis dan open source, tanpa iklan dan tanpa pelacakan. Jika menghemat waktu Anda, Anda bisa mendukung pengembangannya."
+  },
+  "buyCoffee": {
+    "message": "Traktir saya kopi"
+  },
+  "supportLink": {
+    "message": "Sponsori di GitHub"
+  },
+  "moreFromDeveloper": {
+    "message": "Lainnya dari developer"
+  },
+  "aiExporter": {
+    "message": "AI Exporter",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "plainSight": {
+    "message": "PlainSight",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "version": {
+    "message": "Versi $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "sourceCode": {
+    "message": "Kode sumber"
+  },
+  "reportProblem": {
+    "message": "Laporkan masalah"
+  }
+}

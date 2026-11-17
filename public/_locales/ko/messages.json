@@ -1,0 +1,159 @@
+{
+  "extName": {
+    "message": "PixelSave: 이미지를 PNG, JPG, WebP, AVIF로 저장",
+    "description": "Store and toolbar name. Max 75 characters. Keep \"PixelSave\"."
+  },
+  "extDescription": {
+    "message": "이미지를 마우스 오른쪽 버튼으로 클릭해 PNG, JPG, WebP, AVIF로 저장하세요. 기기에서 변환됩니다. 무료, 오픈소스, 추적 없음.",
+    "description": "Max 132 characters."
+  },
+  "menuSaveAs": {
+    "message": "다른 이름으로 이미지 저장",
+    "description": "TODO(verify): Chrome's own wording for \"Save image as\" in this language."
+  },
+  "optionsTitle": {
+    "message": "PixelSave 설정"
+  },
+  "quality": {
+    "message": "JPG, WebP, AVIF 품질"
+  },
+  "qualityHint": {
+    "message": "낮출수록 파일이 작아집니다. PNG는 항상 화질 손실이 없습니다."
+  },
+  "maxKB": {
+    "message": "최대 파일 크기(KB)"
+  },
+  "maxKBHint": {
+    "message": "JPG, WebP, AVIF는 파일이 이 크기에 맞을 때까지 품질을 낮춥니다. 맞출 수 없으면 PixelSave가 가장 작은 버전을 저장합니다."
+  },
+  "maxSide": {
+    "message": "최대 너비 또는 높이(픽셀)"
+  },
+  "maxSideHint": {
+    "message": "더 큰 이미지는 축소됩니다. 더 작은 이미지는 크기가 그대로 유지됩니다."
+  },
+  "noLimit": {
+    "message": "제한 없음",
+    "description": "Placeholder of an empty size field."
+  },
+  "askWhereToSave": {
+    "message": "이미지마다 저장 위치 묻기"
+  },
+  "askWhereToSaveHint": {
+    "message": "끄면 이미지가 바로 다운로드 폴더에 저장됩니다."
+  },
+  "sitesHint": {
+    "message": "PixelSave는 사이트에서 처음 이미지를 저장할 때 해당 사이트에 대한 액세스 권한을 요청하며, 선택한 이미지만 읽습니다. 사이트는 브라우저의 확장 프로그램 설정에서 확인하고 삭제할 수 있습니다."
+  },
+  "allowTitle": {
+    "message": "PixelSave가 이 이미지를 읽도록 허용할까요?"
+  },
+  "allowText": {
+    "message": "이미지를 변환하려면 PixelSave에 $HOST$ 액세스 권한이 필요합니다. 브라우저에서 확인을 요청합니다.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "images.example.com"
+      }
+    }
+  },
+  "allowPrivacy": {
+    "message": "이미지는 기기에서 변환됩니다. 아무것도 업로드되지 않습니다."
+  },
+  "allowButton": {
+    "message": "허용하고 저장"
+  },
+  "allowCancel": {
+    "message": "취소"
+  },
+  "errorPermission": {
+    "message": "PixelSave: 저장하지 못했습니다. 이미지를 읽으려면 이미지가 있는 사이트에 대한 액세스 권한이 필요합니다."
+  },
+  "errorFetch": {
+    "message": "PixelSave: 사이트에서 이미지를 불러오지 못했습니다."
+  },
+  "errorDecode": {
+    "message": "PixelSave: 이 이미지 형식은 읽을 수 없습니다."
+  },
+  "errorEncode": {
+    "message": "PixelSave: 브라우저에서 이 이미지를 해당 형식으로 저장할 수 없습니다."
+  },
+  "errorGeneric": {
+    "message": "PixelSave: 이미지를 저장하지 못했습니다."
+  },
+  "welcomeTitle": {
+    "message": "PixelSave를 사용할 준비가 되었습니다"
+  },
+  "welcomeStep1": {
+    "message": "웹사이트에서 이미지를 마우스 오른쪽 버튼으로 클릭하세요."
+  },
+  "welcomeStep2": {
+    "message": "\"다른 이름으로 이미지 저장\"을 선택한 다음 PNG, JPG, WebP, AVIF 중 하나를 고르세요."
+  },
+  "welcomeStep3": {
+    "message": "사이트에서 처음 저장할 때 브라우저가 해당 사이트에서 PixelSave를 허용할지 묻습니다. PixelSave는 모든 웹사이트에 대한 액세스 권한을 요청하지 않으며, 선택한 이미지만 읽습니다."
+  },
+  "welcomePrivacy": {
+    "message": "이미지는 기기에서 변환됩니다. 업로드도, 추적도 없습니다."
+  },
+  "openSettings": {
+    "message": "설정 열기"
+  },
+  "savedCount": {
+    "message": "PixelSave로 저장한 이미지: $COUNT$",
+    "description": "Counted on this device only.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "reviewPrompt": {
+    "message": "PixelSave가 잘 작동하나요?"
+  },
+  "reviewLink": {
+    "message": "리뷰 남기기"
+  },
+  "dismiss": {
+    "message": "닫기"
+  },
+  "supportTitle": {
+    "message": "PixelSave 후원하기"
+  },
+  "supportText": {
+    "message": "PixelSave는 광고와 추적이 없는 무료 오픈소스입니다. 시간을 아끼는 데 도움이 되었다면 개발을 후원할 수 있습니다."
+  },
+  "buyCoffee": {
+    "message": "커피 한 잔 사주기"
+  },
+  "supportLink": {
+    "message": "GitHub에서 후원하기"
+  },
+  "moreFromDeveloper": {
+    "message": "개발자의 다른 확장 프로그램"
+  },
+  "aiExporter": {
+    "message": "AI Exporter",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "plainSight": {
+    "message": "PlainSight",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "version": {
+    "message": "버전 $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "sourceCode": {
+    "message": "소스 코드"
+  },
+  "reportProblem": {
+    "message": "문제 신고"
+  }
+}

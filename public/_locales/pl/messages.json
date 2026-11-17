@@ -1,0 +1,159 @@
+{
+  "extName": {
+    "message": "PixelSave: zapisz obraz jako PNG, JPG, WebP lub AVIF",
+    "description": "Store and toolbar name. Max 75 characters. Keep \"PixelSave\"."
+  },
+  "extDescription": {
+    "message": "Kliknij obraz prawym przyciskiem i zapisz jako PNG, JPG, WebP lub AVIF. Konwersja lokalna. Za darmo, open source, bez śledzenia.",
+    "description": "Max 132 characters."
+  },
+  "menuSaveAs": {
+    "message": "Zapisz grafikę jako",
+    "description": "TODO(verify): Chrome's own wording for \"Save image as\" in this language."
+  },
+  "optionsTitle": {
+    "message": "Ustawienia PixelSave"
+  },
+  "quality": {
+    "message": "Jakość dla JPG, WebP i AVIF"
+  },
+  "qualityHint": {
+    "message": "Niższa jakość daje mniejsze pliki. PNG jest zawsze bezstratny."
+  },
+  "maxKB": {
+    "message": "Maksymalny rozmiar pliku (KB)"
+  },
+  "maxKBHint": {
+    "message": "Dla JPG, WebP i AVIF jakość jest obniżana, aż plik się zmieści. Jeśli to niemożliwe, PixelSave zapisze najmniejszą wersję."
+  },
+  "maxSide": {
+    "message": "Maksymalna szerokość lub wysokość (w pikselach)"
+  },
+  "maxSideHint": {
+    "message": "Większe obrazy są pomniejszane. Mniejsze zachowują swój rozmiar."
+  },
+  "noLimit": {
+    "message": "Bez limitu",
+    "description": "Placeholder of an empty size field."
+  },
+  "askWhereToSave": {
+    "message": "Pytaj, gdzie zapisać każdy obraz"
+  },
+  "askWhereToSaveHint": {
+    "message": "Wyłączone: obrazy trafiają od razu do folderu pobranych plików."
+  },
+  "sitesHint": {
+    "message": "PixelSave prosi o dostęp do witryny, gdy pierwszy raz zapisujesz z niej obraz, i odczytuje tylko wybrany obraz. Witryny możesz sprawdzić i usunąć w ustawieniach rozszerzeń przeglądarki."
+  },
+  "allowTitle": {
+    "message": "Zezwolić PixelSave na odczyt tego obrazu?"
+  },
+  "allowText": {
+    "message": "Aby przekonwertować obraz, PixelSave potrzebuje dostępu do $HOST$. Przeglądarka poprosi Cię o potwierdzenie.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "images.example.com"
+      }
+    }
+  },
+  "allowPrivacy": {
+    "message": "Obraz jest konwertowany na Twoim urządzeniu. Nic nie jest wysyłane."
+  },
+  "allowButton": {
+    "message": "Zezwól i zapisz"
+  },
+  "allowCancel": {
+    "message": "Anuluj"
+  },
+  "errorPermission": {
+    "message": "PixelSave: nie zapisano. Do odczytu obrazu potrzebny jest dostęp do jego witryny."
+  },
+  "errorFetch": {
+    "message": "PixelSave: nie udało się wczytać obrazu z jego witryny."
+  },
+  "errorDecode": {
+    "message": "PixelSave: nie można odczytać tego formatu obrazu."
+  },
+  "errorEncode": {
+    "message": "PixelSave: Twoja przeglądarka nie może zapisać tego obrazu w tym formacie."
+  },
+  "errorGeneric": {
+    "message": "PixelSave: nie udało się zapisać obrazu."
+  },
+  "welcomeTitle": {
+    "message": "PixelSave jest gotowy"
+  },
+  "welcomeStep1": {
+    "message": "Kliknij prawym przyciskiem dowolny obraz na stronie."
+  },
+  "welcomeStep2": {
+    "message": "Wybierz „Zapisz grafikę jako”, a potem PNG, JPG, WebP lub AVIF."
+  },
+  "welcomeStep3": {
+    "message": "Gdy pierwszy raz zapisujesz obraz z danej witryny, przeglądarka poprosi o zezwolenie dla PixelSave na tej witrynie. PixelSave nigdy nie prosi o dostęp do wszystkich witryn i odczytuje tylko wybrany obraz."
+  },
+  "welcomePrivacy": {
+    "message": "Obrazy są konwertowane na Twoim urządzeniu. Nic nie jest wysyłane ani śledzone."
+  },
+  "openSettings": {
+    "message": "Otwórz ustawienia"
+  },
+  "savedCount": {
+    "message": "Obrazy zapisane przez PixelSave: $COUNT$",
+    "description": "Counted on this device only.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "reviewPrompt": {
+    "message": "Czy PixelSave działa u Ciebie?"
+  },
+  "reviewLink": {
+    "message": "Wystaw opinię"
+  },
+  "dismiss": {
+    "message": "Zamknij"
+  },
+  "supportTitle": {
+    "message": "Wesprzyj PixelSave"
+  },
+  "supportText": {
+    "message": "PixelSave jest darmowy i open source, bez reklam i bez śledzenia. Jeśli oszczędza Ci czas, możesz wesprzeć jego rozwój."
+  },
+  "buyCoffee": {
+    "message": "Postaw mi kawę"
+  },
+  "supportLink": {
+    "message": "Wesprzyj na GitHubie"
+  },
+  "moreFromDeveloper": {
+    "message": "Więcej od autora"
+  },
+  "aiExporter": {
+    "message": "AI Exporter",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "plainSight": {
+    "message": "PlainSight",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "version": {
+    "message": "Wersja $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "sourceCode": {
+    "message": "Kod źródłowy"
+  },
+  "reportProblem": {
+    "message": "Zgłoś problem"
+  }
+}

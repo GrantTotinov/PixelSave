@@ -1,0 +1,159 @@
+{
+  "extName": {
+    "message": "PixelSave: Resmi PNG, JPG, WebP veya AVIF olarak kaydet",
+    "description": "Store and toolbar name. Max 75 characters. Keep \"PixelSave\"."
+  },
+  "extDescription": {
+    "message": "Bir resme sağ tıklayıp PNG, JPG, WebP veya AVIF olarak kaydedin. Cihazınızda dönüştürülür. Ücretsiz, açık kaynak, takip yok.",
+    "description": "Max 132 characters."
+  },
+  "menuSaveAs": {
+    "message": "Resmi farklı kaydet",
+    "description": "TODO(verify): Chrome's own wording for \"Save image as\" in this language."
+  },
+  "optionsTitle": {
+    "message": "PixelSave ayarları"
+  },
+  "quality": {
+    "message": "JPG, WebP ve AVIF için kalite"
+  },
+  "qualityHint": {
+    "message": "Düşük kalite daha küçük dosya demektir. PNG her zaman kayıpsızdır."
+  },
+  "maxKB": {
+    "message": "Maksimum dosya boyutu (KB)"
+  },
+  "maxKBHint": {
+    "message": "JPG, WebP ve AVIF için dosya sığana kadar kalite düşürülür. Sığmazsa PixelSave en küçük sürümü kaydeder."
+  },
+  "maxSide": {
+    "message": "Maksimum genişlik veya yükseklik (piksel)"
+  },
+  "maxSideHint": {
+    "message": "Daha büyük resimler küçültülür. Daha küçük olanlar boyutunu korur."
+  },
+  "noLimit": {
+    "message": "Sınır yok",
+    "description": "Placeholder of an empty size field."
+  },
+  "askWhereToSave": {
+    "message": "Her resmin nereye kaydedileceğini sor"
+  },
+  "askWhereToSaveHint": {
+    "message": "Kapalı: resimler doğrudan indirilenler klasörünüze gider."
+  },
+  "sitesHint": {
+    "message": "PixelSave, bir siteden ilk kez resim kaydettiğinizde o siteye erişim ister ve yalnızca seçtiğiniz resmi okur. Siteleri tarayıcınızın uzantı ayarlarından görebilir ve kaldırabilirsiniz."
+  },
+  "allowTitle": {
+    "message": "PixelSave'in bu resmi okumasına izin verilsin mi?"
+  },
+  "allowText": {
+    "message": "Resmi dönüştürmek için PixelSave'in $HOST$ sitesine erişmesi gerekiyor. Tarayıcınız onaylamanızı isteyecek.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "images.example.com"
+      }
+    }
+  },
+  "allowPrivacy": {
+    "message": "Resim cihazınızda dönüştürülür. Hiçbir şey yüklenmez."
+  },
+  "allowButton": {
+    "message": "İzin ver ve kaydet"
+  },
+  "allowCancel": {
+    "message": "İptal"
+  },
+  "errorPermission": {
+    "message": "PixelSave: kaydedilmedi. Resmi okumak için resmin bulunduğu siteye erişim gerekiyor."
+  },
+  "errorFetch": {
+    "message": "PixelSave: resim kendi sitesinden yüklenemedi."
+  },
+  "errorDecode": {
+    "message": "PixelSave: bu resim biçimi okunamıyor."
+  },
+  "errorEncode": {
+    "message": "PixelSave: tarayıcınız bu resmi o biçimde kaydedemiyor."
+  },
+  "errorGeneric": {
+    "message": "PixelSave: resim kaydedilemedi."
+  },
+  "welcomeTitle": {
+    "message": "PixelSave hazır"
+  },
+  "welcomeStep1": {
+    "message": "Bir web sitesindeki herhangi bir resme sağ tıklayın."
+  },
+  "welcomeStep2": {
+    "message": "\"Resmi farklı kaydet\" seçeneğini, ardından PNG, JPG, WebP veya AVIF'i seçin."
+  },
+  "welcomeStep3": {
+    "message": "Bir siteden ilk kez kaydettiğinizde tarayıcınız, PixelSave'e o sitede izin vermenizi ister. PixelSave hiçbir zaman tüm web sitelerine erişim istemez ve yalnızca seçtiğiniz resmi okur."
+  },
+  "welcomePrivacy": {
+    "message": "Resimler cihazınızda dönüştürülür. Hiçbir şey yüklenmez, hiçbir şey takip edilmez."
+  },
+  "openSettings": {
+    "message": "Ayarları aç"
+  },
+  "savedCount": {
+    "message": "PixelSave ile kaydedilen resimler: $COUNT$",
+    "description": "Counted on this device only.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "reviewPrompt": {
+    "message": "PixelSave işinize yarıyor mu?"
+  },
+  "reviewLink": {
+    "message": "Değerlendirme yazın"
+  },
+  "dismiss": {
+    "message": "Kapat"
+  },
+  "supportTitle": {
+    "message": "PixelSave'i destekleyin"
+  },
+  "supportText": {
+    "message": "PixelSave ücretsiz ve açık kaynaktır, reklam ve takip içermez. Size zaman kazandırıyorsa geliştirilmesine destek olabilirsiniz."
+  },
+  "buyCoffee": {
+    "message": "Bana bir kahve ısmarla"
+  },
+  "supportLink": {
+    "message": "GitHub'da sponsor ol"
+  },
+  "moreFromDeveloper": {
+    "message": "Geliştiricinin diğer ürünleri"
+  },
+  "aiExporter": {
+    "message": "AI Exporter",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "plainSight": {
+    "message": "PlainSight",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "version": {
+    "message": "Sürüm $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "sourceCode": {
+    "message": "Kaynak kodu"
+  },
+  "reportProblem": {
+    "message": "Sorun bildir"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "extName": {
+    "message": "PixelSave：将图片另存为 PNG、JPG、WebP 或 AVIF",
+    "description": "Store and toolbar name. Max 75 characters. Keep \"PixelSave\"."
+  },
+  "extDescription": {
+    "message": "右键点击任意图片，即可保存为 PNG、JPG、WebP 或 AVIF。在您的设备上转换。免费、开源、无跟踪。",
+    "description": "Max 132 characters."
+  },
+  "menuSaveAs": {
+    "message": "图片另存为",
+    "description": "TODO(verify): Chrome's own wording for \"Save image as\" in this language."
+  },
+  "optionsTitle": {
+    "message": "PixelSave 设置"
+  },
+  "quality": {
+    "message": "JPG、WebP 和 AVIF 的质量"
+  },
+  "qualityHint": {
+    "message": "数值越低，文件越小。PNG 始终无损。"
+  },
+  "maxKB": {
+    "message": "最大文件大小（KB）"
+  },
+  "maxKBHint": {
+    "message": "对于 JPG、WebP 和 AVIF，会逐步降低质量，直到文件符合大小要求。如果仍然无法达到，PixelSave 会保存最小的版本。"
+  },
+  "maxSide": {
+    "message": "最大宽度或高度（像素）"
+  },
+  "maxSideHint": {
+    "message": "更大的图片会被缩小，更小的图片保持原尺寸。"
+  },
+  "noLimit": {
+    "message": "无限制",
+    "description": "Placeholder of an empty size field."
+  },
+  "askWhereToSave": {
+    "message": "询问每张图片的保存位置"
+  },
+  "askWhereToSaveHint": {
+    "message": "关闭时，图片会直接保存到下载文件夹。"
+  },
+  "sitesHint": {
+    "message": "首次从某个网站保存图片时，PixelSave 会请求访问该网站，并且只读取您选择的图片。您可以在浏览器的扩展程序设置中查看和移除网站。"
+  },
+  "allowTitle": {
+    "message": "允许 PixelSave 读取此图片吗？"
+  },
+  "allowText": {
+    "message": "为了转换图片，PixelSave 需要访问 $HOST$。您的浏览器会请您确认。",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "images.example.com"
+      }
+    }
+  },
+  "allowPrivacy": {
+    "message": "图片在您的设备上转换，不会上传任何内容。"
+  },
+  "allowButton": {
+    "message": "允许并保存"
+  },
+  "allowCancel": {
+    "message": "取消"
+  },
+  "errorPermission": {
+    "message": "PixelSave: 未保存。需要访问图片所在的网站才能读取图片。"
+  },
+  "errorFetch": {
+    "message": "PixelSave: 无法从网站加载图片。"
+  },
+  "errorDecode": {
+    "message": "PixelSave: 无法读取此图片格式。"
+  },
+  "errorEncode": {
+    "message": "PixelSave: 您的浏览器无法将此图片保存为该格式。"
+  },
+  "errorGeneric": {
+    "message": "PixelSave: 无法保存图片。"
+  },
+  "welcomeTitle": {
+    "message": "PixelSave 已准备就绪"
+  },
+  "welcomeStep1": {
+    "message": "在网站上右键点击任意图片。"
+  },
+  "welcomeStep2": {
+    "message": "选择“图片另存为”，然后选择 PNG、JPG、WebP 或 AVIF。"
+  },
+  "welcomeStep3": {
+    "message": "首次从某个网站保存时，浏览器会请您允许 PixelSave 访问该网站。PixelSave 绝不会请求访问所有网站，并且只读取您选择的图片。"
+  },
+  "welcomePrivacy": {
+    "message": "图片在您的设备上转换。不上传任何内容，不进行任何跟踪。"
+  },
+  "openSettings": {
+    "message": "打开设置"
+  },
+  "savedCount": {
+    "message": "使用 PixelSave 保存的图片：$COUNT$",
+    "description": "Counted on this device only.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "reviewPrompt": {
+    "message": "PixelSave 好用吗？"
+  },
+  "reviewLink": {
+    "message": "留下评价"
+  },
+  "dismiss": {
+    "message": "关闭"
+  },
+  "supportTitle": {
+    "message": "支持 PixelSave"
+  },
+  "supportText": {
+    "message": "PixelSave 免费且开源，没有广告，也不跟踪。如果它为您节省了时间，欢迎支持开发。"
+  },
+  "buyCoffee": {
+    "message": "请我喝杯咖啡"
+  },
+  "supportLink": {
+    "message": "在 GitHub 上赞助"
+  },
+  "moreFromDeveloper": {
+    "message": "开发者的其他作品"
+  },
+  "aiExporter": {
+    "message": "AI Exporter",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "plainSight": {
+    "message": "PlainSight",
+    "description": "Name of another extension by the same developer. Do not translate."
+  },
+  "version": {
+    "message": "版本 $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "sourceCode": {
+    "message": "源代码"
+  },
+  "reportProblem": {
+    "message": "报告问题"
+  }
+}
