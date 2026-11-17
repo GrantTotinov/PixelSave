@@ -1,4 +1,12 @@
-# Manual QA
+# QA
+
+## Automated
+
+`pnpm e2e` (Playwright Chromium), `pnpm e2e:edge` (installed Edge) and `pnpm e2e:firefox` (installed Firefox, WebDriver BiDi) save real images from a local server and check the downloaded files byte by byte: JPG with white instead of black transparency, WebP and AVIF keep transparency, PNG is lossless, SVG to PNG, a 5 MB image, maximum file size, maximum width or height, data: URLs, and the error badge for a site without access, a 404 and a non-image. Chromium and Edge also check the settings page (last error, counter, report link, saving a field) and the welcome page.
+
+Last run, 2026-11-17 on Windows 11: Chromium (Playwright 1.65.0) 16/16, Edge 157 16/16, Firefox 160 10/10.
+
+## Manual
 
 Things the e2e script cannot do: a real right-click, the browser's permission prompt, Firefox.
 Load the production build (`pnpm build`), not the e2e build.

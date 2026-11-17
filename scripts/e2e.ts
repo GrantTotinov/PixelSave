@@ -1,8 +1,8 @@
-// End-to-end check of the built Chrome extension in Playwright's Chromium.
+// End-to-end check of the built Chrome (or Edge) extension in Playwright's Chromium.
 // Images come from a local server, so this sends no traffic anywhere.
 // Usage: pnpm e2e   (builds with --mode e2e first; add --headed to watch)
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';
@@ -25,9 +25,28 @@ declare const chrome: typeof import('wxt/browser').browser;
 const { url, close } = await startServer();
 const { check, finish } = runner();
 
-const EXT = resolve('.output/chrome-mv3-e2e');
+// --edge: the Edge build in the installed Microsoft Edge instead of Playwright's Chromium.
+const edge = process.argv.includes('--edge');
+/** msedge.exe on Windows: the classic folder, or the newest EdgeCore version. Set EDGE to override. */
+function findEdge(): string {
+  const root = 'C:/Program Files (x86)/Microsoft';
+  const classic = `${root}/Edge/Application/msedge.exe`;
+  if (existsSync(classic)) return classic;
+  const core = existsSync(`${root}/EdgeCore`) ? readdirSync(`${root}/EdgeCore`) : [];
+  const newest = core
+    .filter((v) => existsSync(`${root}/EdgeCore/${v}/msedge.exe`))
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+    .pop();
+  if (!newest) throw new Error('Microsoft Edge not found: set EDGE to the path of msedge.exe');
+  return `${root}/EdgeCore/${newest}/msedge.exe`;
+}
+const EXT = resolve(edge ? '.output/edge-mv3-e2e' : '.output/chrome-mv3-e2e');
 const ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'pixelsave-')), {
-  channel: 'chromium',
+  ...(edge
+    ? {
+        executablePath: process.env.EDGE ?? findEdge(),
+      }
+    : { channel: 'chromium' }),
   headless: !process.argv.includes('--headed'),
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
 });
@@ -233,4 +252,4 @@ try {
   close();
 }
 
-finish('Chromium');
+finish(edge ? 'Edge' : 'Chromium');
