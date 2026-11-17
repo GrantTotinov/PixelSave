@@ -9,7 +9,16 @@ export function encodeAvif(image: ImageData, quality: number): Promise<Blob> {
         ? resolve(new Blob([data.bytes], { type: 'image/avif' }))
         : reject(new Error(data.error));
     worker.onerror = (e) => reject(new Error(e.message || 'AVIF worker failed to start'));
-    const job: AvifJob = { pixels: image.data, width: image.width, height: image.height, quality };
+    // A plain file, not a Vite asset import: Firefox's background build would inline it as
+    // a 1.3 MB base64 string, which store reviewers cannot tell apart from obfuscated code.
+    const wasmUrl = browser.runtime.getURL('/avif.wasm');
+    const job: AvifJob = {
+      wasmUrl,
+      pixels: image.data,
+      width: image.width,
+      height: image.height,
+      quality,
+    };
     worker.postMessage(job, [image.data.buffer]);
   }).finally(() => worker.terminate());
 }

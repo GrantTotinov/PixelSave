@@ -60,7 +60,7 @@ pnpm dev          # Chrome with live reload
 pnpm test         # unit tests
 pnpm e2e          # real saves in Playwright Chromium against a local server
 pnpm build        # Chrome, Edge and Firefox
-pnpm wasm         # rebuild src/assets/avif.wasm from wasm/ (needs Rust + wasm32-unknown-unknown)
+pnpm wasm         # rebuild public/avif.wasm from wasm/ (needs Rust + wasm32-unknown-unknown)
 ```
 
 ## License

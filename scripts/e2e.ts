@@ -3,64 +3,27 @@
 // Usage: pnpm e2e   (builds with --mode e2e first; add --headed to watch)
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync } from 'node:fs';
-import { createServer } from 'node:http';
-import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
-import { basename, join, resolve } from 'node:path';
-import { crc32, deflateSync } from 'node:zlib';
+import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';
+import {
+  BIG,
+  isAvif,
+  isJpg,
+  isPng,
+  isWebp,
+  PNG,
+  pixelsInPage,
+  red,
+  runner,
+  startServer,
+} from './fixtures.ts';
 
 // Callbacks passed to sw.evaluate run inside the extension service worker.
 declare const chrome: typeof import('wxt/browser').browser;
 
-/** RGBA PNG with pixel(x, y) as its colors. */
-function png(w: number, h: number, pixel: (x: number, y: number) => number[]): Buffer {
-  const raw = Buffer.alloc((w * 4 + 1) * h);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) raw.set(pixel(x, y), y * (w * 4 + 1) + 1 + x * 4);
-  }
-  const chunk = (type: string, data: Buffer) => {
-    const body = Buffer.concat([Buffer.from(type), data]);
-    const out = Buffer.alloc(body.length + 8);
-    out.writeUInt32BE(data.length, 0);
-    body.copy(out, 4);
-    out.writeUInt32BE(crc32(body), body.length + 4);
-    return out;
-  };
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(w, 0);
-  ihdr.writeUInt32BE(h, 4);
-  ihdr.set([8, 6], 8); // 8-bit RGBA
-  return Buffer.concat([
-    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
-    chunk('IHDR', ihdr),
-    chunk('IDAT', deflateSync(raw)),
-    chunk('IEND', Buffer.alloc(0)),
-  ]);
-}
-
-// Left half transparent, right half opaque red.
-const PNG = png(8, 8, (x) => (x >= 4 ? [255, 0, 0, 255] : [0, 0, 0, 0]));
-// Noise does not compress: about 6 MB, far over Chrome's 2 MB limit for data: URLs.
-const BIG = png(1200, 1200, () => [...Array(3)].map(() => (Math.random() * 256) | 0).concat(255));
-const FILES: Record<string, [string, string | Buffer]> = {
-  '/photo.png': ['image/png', PNG],
-  '/big.png': ['image/png', BIG],
-  '/logo.svg': [
-    'image/svg+xml',
-    '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="10"><rect width="20" height="10" fill="#00f"/></svg>',
-  ],
-  '/notes.txt': ['text/plain', 'not an image'],
-};
-const server = createServer((req, res) => {
-  const file = FILES[req.url ?? ''];
-  if (!file) return res.writeHead(404).end();
-  res.writeHead(200, { 'content-type': file[0] }).end(file[1]);
-});
-await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
-const { port } = server.address() as AddressInfo;
-// The e2e manifest has host access to 127.0.0.1 only. "localhost" is the same server without it.
-const url = (path: string, host = '127.0.0.1') => `http://${host}:${port}${path}`;
+const { url, close } = await startServer();
+const { check, finish } = runner();
 
 const EXT = resolve('.output/chrome-mv3-e2e');
 const ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'pixelsave-')), {
@@ -68,16 +31,6 @@ const ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'p
   headless: !process.argv.includes('--headed'),
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
 });
-const results: string[] = [];
-const check = async (name: string, fn: () => Promise<void>) => {
-  try {
-    await fn();
-    results.push(`PASS  ${name}`);
-  } catch (err) {
-    results.push(`FAIL  ${name}\n      ${(err as Error).message.split('\n')[0]}`);
-  }
-};
-
 try {
   const sw = ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent('serviceworker'));
   const setSettings = (patch: Record<string, unknown>) =>
@@ -118,17 +71,7 @@ try {
 
   /** Size and RGBA of pixel (1,1) (transparent in the source) and (6,6) (red). */
   const pixels = (file: string, mime: string) =>
-    page.evaluate(
-      async ([b64, mime]) => {
-        const blob = await (await fetch(`data:${mime};base64,${b64}`)).blob();
-        const bmp = await createImageBitmap(blob);
-        const ctx = new OffscreenCanvas(bmp.width, bmp.height).getContext('2d')!;
-        ctx.drawImage(bmp, 0, 0);
-        const at = (x: number, y: number) => [...ctx.getImageData(x, y, 1, 1).data];
-        return { w: bmp.width, h: bmp.height, a: at(1, 1), b: at(6, 6) };
-      },
-      [readFileSync(file).toString('base64'), mime],
-    );
+    page.evaluate(pixelsInPage, [readFileSync(file).toString('base64'), mime] as const);
 
   const expectFile = async (src: string, format: string, magic: (b: Buffer) => boolean) => {
     const { item, badge } = await save(src, format);
@@ -139,12 +82,6 @@ try {
     assert.ok(magic(bytes), `wrong file signature: ${bytes.subarray(0, 12).toString('hex')}`);
     return item;
   };
-  const isJpg = (b: Buffer) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
-  const isWebp = (b: Buffer) =>
-    b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP';
-  const isPng = (b: Buffer) => b.subarray(0, 8).equals(PNG.subarray(0, 8));
-  const isAvif = (b: Buffer) => b.toString('latin1', 4, 12) === 'ftypavif';
-  const red = (px: number[]) => px[0]! > 200 && px[1]! < 60 && px[2]! < 60 && px[3] === 255;
 
   await check('PNG to JPG: transparent pixels turn white, not black', async () => {
     const item = await expectFile(url('/photo.png'), 'jpg', isJpg);
@@ -293,9 +230,7 @@ try {
   });
 } finally {
   await ctx.close();
-  server.close();
+  close();
 }
 
-console.log(results.join('\n'));
-if (results.some((r) => r.startsWith('FAIL'))) process.exit(1);
-console.log(`\nAll ${results.length} checks passed. Files: ${basename(EXT)}`);
+finish('Chromium');

@@ -1,4 +1,4 @@
-// Builds the AVIF encoder in wasm/ and copies it to src/assets/avif.wasm (committed, so the
+// Builds the AVIF encoder in wasm/ and copies it to public/avif.wasm (committed, so the
 // extension builds without Rust). Needs Rust with: rustup target add wasm32-unknown-unknown
 // Usage: pnpm wasm
 import { spawnSync } from 'node:child_process';
@@ -20,6 +20,6 @@ const build = spawnSync(cargo, ['build', '--release', '--target', 'wasm32-unknow
 });
 if (build.status !== 0) process.exit(build.status ?? 1);
 
-const out = 'src/assets/avif.wasm';
+const out = 'public/avif.wasm';
 copyFileSync('wasm/target/wasm32-unknown-unknown/release/pixelsave_avif.wasm', out);
 console.log(`${out}: ${(statSync(out).size / 1024).toFixed(0)} KB`);

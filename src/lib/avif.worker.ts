@@ -1,8 +1,8 @@
 // Runs the Rust AVIF encoder (wasm/src/lib.rs) off the main thread. One worker per image:
 // terminating it frees the encoder's memory, which can reach hundreds of MB for large photos.
-import wasmUrl from '../assets/avif.wasm?url';
-
 export interface AvifJob {
+  /** URL of public/avif.wasm. Passed in: workers have no runtime.getURL. */
+  wasmUrl: string;
   pixels: Uint8ClampedArray;
   width: number;
   height: number;
@@ -20,7 +20,7 @@ interface Encoder {
 // image takes about 1.5 s, a 12 MP photo about 13 s (single thread, measured on a desktop CPU).
 const SPEED = 10;
 
-async function load(): Promise<Encoder> {
+async function load(wasmUrl: string): Promise<Encoder> {
   const module = await WebAssembly.compile(await (await fetch(wasmUrl)).arrayBuffer());
   // v_frame (inside rav1e) tags one enum for wasm-bindgen, so the module lists a few
   // wasm-bindgen imports. Only wasm-bindgen's build step calls them, never the encoder.
@@ -35,7 +35,7 @@ async function load(): Promise<Encoder> {
 
 self.onmessage = async ({ data }: MessageEvent<AvifJob>) => {
   try {
-    const wasm = await load();
+    const wasm = await load(data.wasmUrl);
     const ptr = wasm.alloc(data.pixels.length);
     new Uint8Array(wasm.memory.buffer, ptr, data.pixels.length).set(data.pixels);
     // Layout of the result: [u32 little-endian length][AVIF file]. 0 means the encoder failed.
